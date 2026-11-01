@@ -1,30 +1,22 @@
 import { Easing, interpolate } from "remotion";
 
-import {
-    resolveSceneTargets,
-    type CompiledEpisodeScript,
-    type SceneTarget,
-    type ScheduledEpisodeAction,
-} from "../episode-script/compileEpisodeScript";
-import type { EpisodeAction } from "../episode-script/episodeScriptSpec";
+import type {
+    CameraBounds,
+    CompiledEpisodeTimeline,
+    CompiledSceneCamera,
+    GraphPlayback,
+    SceneTarget,
+    ScheduledEpisodeAction,
+} from "./compileEpisodeScript";
+import type { EpisodeAction } from "./episodeScriptSpec";
+import { resolveGraphSceneTargets } from "./graphSceneTargets";
+import { resolveGraphPlayback } from "./resolveGraphPlayback";
+import { resolveObjectLayoutBounds, resolveSceneObjectStates } from "./sceneObjectPlayback";
 
 const CAMERA_EASING = Easing.bezier(0.42, 0, 0.2, 1);
 
 type CameraAction = Extract<EpisodeAction, { type: `camera.${string}` }>;
 type ScheduledCameraAction = ScheduledEpisodeAction & { action: CameraAction };
-
-type CameraTransition = {
-    bounds: CameraBounds
-    durationInFrames: number
-    from: number
-    type: CameraAction["type"]
-};
-
-export type CameraBounds = SceneTarget["bounds"];
-
-export type SceneCameraScript = {
-    resolveBounds: (frame: number) => CameraBounds
-};
 
 export type CanvasCameraTransform = {
     scale: number
@@ -32,9 +24,64 @@ export type CanvasCameraTransform = {
     translateY: number
 };
 
+export function compileSceneCamera(episode: CompiledEpisodeTimeline): CompiledSceneCamera {
+    const cameraActions = episode.actions
+        .filter(isScheduledCameraAction)
+        .sort((left, right) => left.from - right.from || left.index - right.index);
+    let previousEnd = 0;
+    return {
+        initialBounds: {
+            height: episode.composition.height,
+            minX: 0,
+            minY: 0,
+            width: episode.composition.width,
+        },
+        transitions: cameraActions.map((scheduled) => {
+            if (scheduled.from < previousEnd) {
+                throw new Error(
+                    `Camera action ${scheduled.index} starts at frame ${scheduled.from} before the previous camera action ends at frame ${previousEnd}.`,
+                );
+            }
+            previousEnd = scheduled.endFrame;
+            return {
+                bounds: resolveTargetBounds(episode, scheduled),
+                durationInFrames: scheduled.action.type === "camera.cut" ? 0 : scheduled.durationInFrames,
+                from: scheduled.from,
+            };
+        }),
+    };
+}
+
+export function resolveSceneCameraBounds(camera: CompiledSceneCamera, frame: number): CameraBounds {
+    let currentBounds = camera.initialBounds;
+    for (const transition of camera.transitions) {
+        if (frame < transition.from) {
+            return currentBounds;
+        }
+        if (isCameraCut(transition)) {
+            currentBounds = transition.bounds;
+            continue;
+        }
+        if (frame < transition.from + transition.durationInFrames) {
+            return interpolateBounds(
+                currentBounds,
+                transition.bounds,
+                resolveProgress(frame, transition.from, transition.durationInFrames),
+            );
+        }
+        currentBounds = transition.bounds;
+    }
+    return currentBounds;
+}
+
+/** Camera transitions of one frame or less cut straight to their bounds. */
+export function isCameraCut(transition: CompiledSceneCamera["transitions"][number]): boolean {
+    return transition.durationInFrames <= 1;
+}
+
 export function resolveCanvasCameraTransform(
     bounds: CameraBounds,
-    composition: CompiledEpisodeScript["composition"],
+    composition: CompiledEpisodeTimeline["composition"],
 ): CanvasCameraTransform {
     const scale = composition.width / bounds.width;
     return {
@@ -44,59 +91,40 @@ export function resolveCanvasCameraTransform(
     };
 }
 
-export function compileSceneCamera(episode: CompiledEpisodeScript): SceneCameraScript | undefined {
-    const cameraActions = episode.actions
-        .filter(isScheduledCameraAction)
-        .sort((left, right) => left.from - right.from || left.index - right.index);
-    if (cameraActions.length === 0) {
-        return undefined;
-    }
+/** Screen pixels per graph unit for the playback's graph surface. */
+export function resolveGraphViewScale(
+    episode: CompiledEpisodeTimeline,
+    playback: GraphPlayback,
+    cameraBounds: CameraBounds,
+): number {
+    // Canvas graphs render one graph unit per canvas pixel; camera graphs fit their bounds into the composition.
+    return playback.animation.anchor === "canvas"
+        ? resolveCanvasCameraTransform(cameraBounds, episode.composition).scale
+        : Math.min(
+            episode.composition.width / playback.animation.plan.bounds.width,
+            episode.composition.height / playback.animation.plan.bounds.height,
+        );
+}
 
-    let previousEnd = 0;
-    const transitions = cameraActions.map((scheduled): CameraTransition => {
-        if (scheduled.from < previousEnd) {
-            throw new Error(
-                `Camera action ${scheduled.index} starts at frame ${scheduled.from} before the previous camera action ends at frame ${previousEnd}.`,
-            );
-        }
-        previousEnd = scheduled.endFrame;
+function resolveSceneTargets(
+    episode: CompiledEpisodeTimeline,
+    frame: number,
+): readonly SceneTarget[] {
+    const sceneObjectTargets = resolveSceneObjectStates(episode, frame).map((sceneObject): SceneTarget => {
         return {
-            bounds: resolveTargetBounds(episode, scheduled),
-            durationInFrames: scheduled.durationInFrames,
-            from: scheduled.from,
-            type: scheduled.action.type,
+            anchor: sceneObject.anchor,
+            bounds: resolveObjectLayoutBounds(sceneObject.layout),
+            id: sceneObject.key,
         };
     });
-    const initialBounds = fallbackBounds(episode);
-
-    return {
-        resolveBounds(frame) {
-            let currentBounds = initialBounds;
-            for (const transition of transitions) {
-                if (frame < transition.from) {
-                    return currentBounds;
-                }
-                if (transition.type === "camera.cut" || transition.durationInFrames <= 1) {
-                    currentBounds = transition.bounds;
-                    continue;
-                }
-                const endFrame = transition.from + transition.durationInFrames;
-                if (frame < endFrame) {
-                    return interpolateBounds(
-                        currentBounds,
-                        transition.bounds,
-                        resolveProgress(frame, transition.from, transition.durationInFrames),
-                    );
-                }
-                currentBounds = transition.bounds;
-            }
-            return currentBounds;
-        },
-    };
+    const playback = resolveGraphPlayback(episode, frame);
+    return playback
+        ? [...sceneObjectTargets, ...resolveGraphSceneTargets(playback)]
+        : sceneObjectTargets;
 }
 
 function resolveTargetBounds(
-    episode: CompiledEpisodeScript,
+    episode: CompiledEpisodeTimeline,
     scheduled: ScheduledCameraAction,
 ): CameraBounds {
     if ("layout" in scheduled.action.target) {
@@ -185,16 +213,7 @@ function fitBoundsToAspectRatio(bounds: CameraBounds, aspectRatio: number): Came
     };
 }
 
-function fallbackBounds(episode: CompiledEpisodeScript): CameraBounds {
-    return {
-        height: episode.composition.height,
-        minX: 0,
-        minY: 0,
-        width: episode.composition.width,
-    };
-}
-
-function compositionAspectRatio(episode: CompiledEpisodeScript): number {
+function compositionAspectRatio(episode: CompiledEpisodeTimeline): number {
     return episode.composition.width / episode.composition.height;
 }
 

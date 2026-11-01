@@ -1,21 +1,19 @@
 import { Scoreboard } from "@reasontracker/components";
-import { resolveAnimationFrame } from "@reasontracker/engine/animation/DebateAnimationPlan.ts";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 
 import { DebateAnimationSurface } from "./DebateAnimationSurface";
 import {
 	compileEpisodeScript,
-	resolveGraphPlayback,
 	type CompiledEpisodeScript,
 	type EpisodeMediaAsset,
-	type GraphPlayback,
 	resolveSceneObjectStates,
 } from "../episode-script/compileEpisodeScript";
 import {
-	compileSceneCamera,
 	resolveCanvasCameraTransform,
-	type SceneCameraScript,
-} from "./sceneCamera";
+	resolveGraphViewScale,
+	resolveSceneCameraBounds,
+} from "../episode-script/compileSceneCamera";
+import { resolveGraphFrame, resolveGraphPlayback } from "../episode-script/resolveGraphPlayback";
 import { SceneObjectSurface } from "./SceneObjectSurface";
 import { ScreenFillClaim } from "./ScreenFillClaim";
 
@@ -94,21 +92,15 @@ const SCOREBOARD_STYLE = {
 } as const;
 
 export type DeclarativeEpisodeProps = {
-	camera?: SceneCameraScript
 	episode: CompiledEpisodeScript
 	mediaAssets?: Readonly<Record<string, EpisodeMediaAsset>>
 };
 
-export function DeclarativeEpisode({ camera, episode, mediaAssets = {} }: DeclarativeEpisodeProps) {
+export function DeclarativeEpisode({ episode, mediaAssets = {} }: DeclarativeEpisodeProps) {
 	const frame = useCurrentFrame();
 	const playback = resolveGraphPlayback(episode, frame);
 	const sceneObjects = resolveSceneObjectStates(episode, frame);
-	const cameraBounds = camera?.resolveBounds(frame) ?? {
-		height: episode.composition.height,
-		minX: 0,
-		minY: 0,
-		width: episode.composition.width,
-	};
+	const cameraBounds = resolveSceneCameraBounds(episode.camera, frame);
 	const canvasTransform = resolveCanvasCameraTransform(cameraBounds, episode.composition);
 	const renderSceneObjects = (anchor: "canvas" | "camera") => sceneObjects
 		.filter((sceneObject) => sceneObject.anchor === anchor)
@@ -139,12 +131,14 @@ export function DeclarativeEpisode({ camera, episode, mediaAssets = {} }: Declar
 			<div style={graphStyle}>
 				<DebateAnimationSurface
 					claimScoreVisibility={playback.animation.claimScoreVisibility}
+					claimTextOpacities={episode.claimTextOpacities.graph[frame]}
 					claimTextReveals={episode.claimTextReveals}
 					foregroundClaimIds={foregroundClaimIds}
 					hideScores={playback.animation.hideScores}
 					plan={playback.animation.plan}
 					stepId={playback.stepId}
 					stepProgress={playback.stepProgress}
+					viewScale={resolveGraphViewScale(episode, playback, cameraBounds)}
 				/>
 			</div>
 		);
@@ -229,17 +223,18 @@ export function DeclarativeEpisode({ camera, episode, mediaAssets = {} }: Declar
 					{renderCaptions("camera")}
 				</div>
 				{playback
-					? <ScreenFillClaim cameraBounds={cameraBounds} episode={episode} playback={playback} />
+					? (
+						<ScreenFillClaim
+							cameraBounds={cameraBounds}
+							claimTextOpacities={episode.claimTextOpacities.screenFill[frame]}
+							episode={episode}
+							playback={playback}
+						/>
+					)
 					: null}
 			</AbsoluteFill>
 		</>
 	);
-}
-
-function resolveGraphFrame(playback: GraphPlayback) {
-	return playback.stepId
-		? resolveAnimationFrame(playback.animation.plan, playback.stepId, playback.stepProgress)
-		: playback.animation.plan.openingFrame;
 }
 
 export function createDeclarativeEpisode(
@@ -247,11 +242,8 @@ export function createDeclarativeEpisode(
 	mediaAssets?: Readonly<Record<string, EpisodeMediaAsset>>,
 ) {
 	const episode = compileEpisodeScript(input, mediaAssets);
-	const camera = compileSceneCamera(episode);
 	return {
-		component: () => (
-			<DeclarativeEpisode camera={camera} episode={episode} mediaAssets={mediaAssets} />
-		),
+		component: () => <DeclarativeEpisode episode={episode} mediaAssets={mediaAssets} />,
 		episode,
 	};
 }

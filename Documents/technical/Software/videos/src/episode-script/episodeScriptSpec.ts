@@ -1,9 +1,11 @@
 import { z } from "zod";
-import type { Claim } from "@reasontracker/engine/debate-core/Claim.ts";
+import type { Claim, ClaimContent } from "@reasontracker/engine/debate-core/Claim.ts";
 
 const authorKeySchema = z.string()
 	.regex(/^[A-Za-z][A-Za-z0-9_-]*$/, "Use letters, numbers, underscores, or hyphens, starting with a letter.");
 const nonEmptyStringSchema = z.string().trim().min(1);
+// Claim text alternatives may arrive in any order; renderers sort them by visible length.
+const claimContentSchema = z.union([nonEmptyStringSchema, z.array(nonEmptyStringSchema).min(1)]);
 const secondsSchema = z.number().finite();
 const numericDurationSchema = secondsSchema.nonnegative();
 const durationSchema = z.union([numericDurationSchema, z.literal("text")]);
@@ -174,8 +176,8 @@ const episodeClaimShape = {
 	defaultRelevance: z.number().finite().optional(),
 	key: authorKeySchema,
 	reversible: z.boolean().optional(),
-	reversedContent: nonEmptyStringSchema.optional(),
-	text: nonEmptyStringSchema,
+	reversedContent: claimContentSchema.optional(),
+	text: claimContentSchema,
 };
 
 const scoreboardLayoutSchema = z.object({
@@ -199,10 +201,10 @@ const graphClaimStateSchema = z.object({
 	defaultRelevance: z.number().finite().optional(),
 	key: authorKeySchema,
 	reversible: z.boolean().optional(),
-	reversedContent: nonEmptyStringSchema.optional(),
+	reversedContent: claimContentSchema.optional(),
 	side: claimSideSchema.optional(),
 	target: claimTargetSchema.optional(),
-	text: nonEmptyStringSchema.optional(),
+	text: claimContentSchema.optional(),
 	...graphClaimPresentationShape,
 }).strict();
 
@@ -435,7 +437,7 @@ export type Anchor = z.infer<typeof anchorSchema>;
 export type Duration = z.infer<typeof durationSchema>;
 export type EpisodeClaim = Omit<Claim, "content" | "id"> & {
 	key: string
-	text: string
+	text: ClaimContent
 };
 export type EpisodeDefaults = z.infer<typeof defaultsSchema>;
 export type EpisodeAction = z.infer<typeof episodeScriptSpecSchema>["script"][number];

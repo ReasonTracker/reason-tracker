@@ -1,5 +1,6 @@
-export { DebateGraph } from "./debate-graph/DebateGraph";
+export { DebateGraph, resolveClaimCardTextAlternatives } from "./debate-graph/DebateGraph";
 export type { DebateGraphProps } from "./debate-graph/DebateGraph";
+export { resolveClaimTextLevel } from "./debate-graph/resolveClaimTextAlternatives";
 export {
 	pathGeometryBoundariesToClosedSvgPathData,
 	pathGeometryCommandsToSvgPathData,

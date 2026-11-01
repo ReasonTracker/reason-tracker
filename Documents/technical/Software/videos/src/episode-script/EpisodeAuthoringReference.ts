@@ -57,7 +57,7 @@ Graph, media, and balance keys share a top-level scene-target namespace. Add eac
 
 Actions may accept `duration`, `offsetSeconds`, `blocking`, and `label`.
 
-- `duration` is a finite nonnegative number of seconds or `"text"`. A text duration is the count of non-whitespace characters divided by 1,500 characters per minute. Actions with stricter duration rules are described below.
+- `duration` is a finite nonnegative number of seconds or `"text"`. A text duration is the count of non-whitespace characters divided by 1,000 characters per minute; claim text arrays count their longest alternative. Actions with stricter duration rules are described below.
 - `offsetSeconds` is a signed finite number relative to the timeline cursor; the default is `0`.
 - `blocking` defaults to `true`. A blocking action advances the cursor to the later of its current position or the action end. A nonblocking action leaves the cursor unchanged.
 - `label` is an optional nonempty name shown in Studio and diagnostics.
@@ -117,6 +117,21 @@ At frame zero, canvas coordinates match the composition rectangle. Canvas object
 Visual `style` values are finite numbers or strings. Use `layout` for geometry; do not put `bottom`, `height`, `left`, `right`, `rotate`, `rotation`, `scale`, `top`, `transformOrigin`, or `width` in `style`. Compatible numeric style values interpolate during positive-duration updates. Other style values apply on the update's first frame.
 
 ## Graph Actions
+
+### Claim Text
+
+Claim `text` is one nonempty markdown string or an array of nonempty markdown strings that say the same thing at different lengths. Array order does not matter; the renderer sorts alternatives by visible length. A claim at rest shows the longest alternative that stays readable at its on-screen size, which depends on camera zoom and the claim's size in the graph, so a claim filling the screen shows its full text when it fits. A claim's text changes at most once per change, straight to the alternative readable where the change ends, with a 0.4-second crossfade. Each `camera.move` is one change; a graph action joins the `camera.move` that leads into it or is still moving when it starts, and is otherwise its own change. A shrinking claim starts its crossfade early so the new text is fully shown by the time its old text becomes too small to read. A claim growing in as it is added shows its final text from the start, and a `camera.cut` switches text instantly. Shorter alternatives grow to fill the claim card and stay left-aligned. Provide alternatives from a single emoji or symbol up to the full claim:
+
+```ts
+text: [
+  "😴",
+  "😴 Sleep disruption",
+  "Clock changes disrupt sleep",
+  "The twice-yearly clock changes disrupt sleep schedules.",
+],
+```
+
+A text duration counts only the longest alternative. A reversible claim's `reversedContent` accepts the same forms.
 
 ### `graph.create`
 

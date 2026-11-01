@@ -1,3 +1,4 @@
+import type { ClaimContent } from "../debate-core/Claim.ts";
 import type { ConnectorId } from "../debate-core/Connector.ts";
 import type { DebateCore } from "../debate-core/Debate.ts";
 import type { PresentationSide } from "../animationContracts.ts";
@@ -34,11 +35,11 @@ export type ResolvedPresentationMath = {
 	cycleResolution: CycleResolvedScoreResult
 	debateCore: DebateCore
 	deliveryScales: Partial<Record<PresentationClaimOccurrenceId, number>>
-	derivedContents: Partial<Record<PresentationClaimOccurrenceId, string>>
+	derivedContents: Partial<Record<PresentationClaimOccurrenceId, ClaimContent>>
 	derivedSides: Partial<Record<PresentationClaimOccurrenceId, PresentationSide>>
-	displayContents: Partial<Record<PresentationClaimOccurrenceId, string>>
+	displayContents: Partial<Record<PresentationClaimOccurrenceId, ClaimContent>>
 	displaySides: Partial<Record<PresentationClaimOccurrenceId, PresentationSide>>
-	originalContents: Partial<Record<PresentationClaimOccurrenceId, string>>
+	originalContents: Partial<Record<PresentationClaimOccurrenceId, ClaimContent>>
 	originalSides: Partial<Record<PresentationClaimOccurrenceId, PresentationSide>>
 	parentFluidShares: Partial<Record<PresentationClaimOccurrenceId, number>>
 	presentationGraph: DebatePresentationGraph

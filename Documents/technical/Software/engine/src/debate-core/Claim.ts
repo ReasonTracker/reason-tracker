@@ -3,9 +3,9 @@ import type { CreateWithOptionalId } from "./typeUtils.ts";
 
 export interface Claim {
 	id: ClaimId
-	content: string
+	content: ClaimContent
 	reversible?: boolean
-	reversedContent?: string
+	reversedContent?: ClaimContent
 
 	/** Optional starting confidence, used only while this claim has no child claims. */
 	defaultConfidence?: number
@@ -13,6 +13,9 @@ export interface Claim {
 	/** Optional starting relevance, used only while this claim has no child claims. */
 	defaultRelevance?: number
 }
+
+/** One markdown text, or alternative markdown texts in any order that renderers choose between by available space. */
+export type ClaimContent = string | readonly string[];
 
 export type ClaimCreate = CreateWithOptionalId<Claim>;
 export type ClaimPatch = PatchWithRequiredId<Claim>;

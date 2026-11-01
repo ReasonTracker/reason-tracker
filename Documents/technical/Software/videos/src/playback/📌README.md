@@ -5,7 +5,7 @@ This folder owns Remotion playback of episode scripts and debate animation frame
 ## Owns
 
 - Remotion scene and planner-frame rendering
-- camera and scene-object transitions
+- applying the compiled camera, scene-object transitions, and claim text opacities each frame
 - caption, media, screen-fill, and zoom playback helpers
 
 Playback consumes episode contracts from [Episode Script](../episode-script/📌README.md), planner frames from [Engine](../../../engine/📌README.md), and reusable render primitives from [Components](../../../components/📌README.md).

@@ -1,5 +1,5 @@
 import type {
-	CompiledEpisodeScript,
+	CompiledEpisodeTimeline,
 	CompiledSceneObject,
 	ResolvedSceneObjectState,
 	SceneTarget,
@@ -7,7 +7,7 @@ import type {
 import type { CssStyle, ObjectLayout } from "../episode-script/episodeScriptSpec";
 
 export function resolveSceneObjectStates(
-	episode: CompiledEpisodeScript,
+	episode: CompiledEpisodeTimeline,
 	frame: number,
 ): readonly (ResolvedSceneObjectState & Pick<CompiledSceneObject, "key">)[] {
 	return episode.sceneObjects

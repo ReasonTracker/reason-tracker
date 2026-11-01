@@ -166,6 +166,15 @@
                     "fileCount": 1
                   },
                   {
+                    "id": "path:components/src/debate-graph/resolveClaimTextAlternatives.ts",
+                    "kind": "file",
+                    "name": "resolveClaimTextAlternatives.ts",
+                    "path": "components/src/debate-graph/resolveClaimTextAlternatives.ts",
+                    "areaId": "components",
+                    "href": "/technical/software/components/src/debate-graph/resolveclaimtextalternatives-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:components/src/debate-graph/visualConstants.ts",
                     "kind": "file",
                     "name": "visualConstants.ts",
@@ -184,7 +193,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 8
+                "fileCount": 9
               },
               {
                 "id": "path:components/src/score-display",
@@ -252,7 +261,7 @@
                 "fileCount": 1
               }
             ],
-            "fileCount": 18
+            "fileCount": 19
           },
           {
             "id": "path:components/package.json",
@@ -282,7 +291,7 @@
             "fileCount": 1
           }
         ],
-        "fileCount": 21
+        "fileCount": 22
       },
       {
         "id": "area:engine",
@@ -1129,6 +1138,15 @@
                 "href": "/technical/software/videos/src/episode-script/",
                 "children": [
                   {
+                    "id": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+                    "kind": "file",
+                    "name": "compileClaimTextOpacities.ts",
+                    "path": "videos/src/episode-script/compileClaimTextOpacities.ts",
+                    "areaId": "videos",
+                    "href": "/technical/software/videos/src/episode-script/compileclaimtextopacities-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:videos/src/episode-script/compileEpisodeScript.ts",
                     "kind": "file",
                     "name": "compileEpisodeScript.ts",
@@ -1153,6 +1171,15 @@
                     "path": "videos/src/episode-script/compileGraphAddBatch.ts",
                     "areaId": "videos",
                     "href": "/technical/software/videos/src/episode-script/compilegraphaddbatch-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:videos/src/episode-script/compileSceneCamera.ts",
+                    "kind": "file",
+                    "name": "compileSceneCamera.ts",
+                    "path": "videos/src/episode-script/compileSceneCamera.ts",
+                    "areaId": "videos",
+                    "href": "/technical/software/videos/src/episode-script/compilescenecamera-ts/",
                     "fileCount": 1
                   },
                   {
@@ -1210,6 +1237,15 @@
                     "fileCount": 1
                   },
                   {
+                    "id": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+                    "kind": "file",
+                    "name": "resolveGraphPlayback.ts",
+                    "path": "videos/src/episode-script/resolveGraphPlayback.ts",
+                    "areaId": "videos",
+                    "href": "/technical/software/videos/src/episode-script/resolvegraphplayback-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:videos/src/episode-script/sceneObjectPlayback.ts",
                     "kind": "file",
                     "name": "sceneObjectPlayback.ts",
@@ -1246,7 +1282,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 13
+                "fileCount": 16
               },
               {
                 "id": "group:videos:episodes",
@@ -1299,15 +1335,6 @@
                     "fileCount": 1
                   },
                   {
-                    "id": "path:videos/src/playback/sceneCamera.ts",
-                    "kind": "file",
-                    "name": "sceneCamera.ts",
-                    "path": "videos/src/playback/sceneCamera.ts",
-                    "areaId": "videos",
-                    "href": "/technical/software/videos/src/playback/scenecamera-ts/",
-                    "fileCount": 1
-                  },
-                  {
                     "id": "path:videos/src/playback/SceneObjectSurface.tsx",
                     "kind": "file",
                     "name": "SceneObjectSurface.tsx",
@@ -1344,7 +1371,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 8
+                "fileCount": 7
               },
               {
                 "id": "path:videos/src/episodeRegistry.ts",
@@ -1392,7 +1419,7 @@
                 "fileCount": 1
               }
             ],
-            "fileCount": 35
+            "fileCount": 37
           },
           {
             "id": "path:videos/package.json",
@@ -1431,7 +1458,7 @@
             "fileCount": 1
           }
         ],
-        "fileCount": 41
+        "fileCount": 43
       },
       {
         "id": "area:website",
@@ -1807,11 +1834,11 @@
         "fileCount": 28
       }
     ],
-    "fileCount": 158
+    "fileCount": 161
   },
   "layout": {
-    "width": 1371.3333333333335,
-    "height": 1651
+    "width": 1365.6666666666667,
+    "height": 1767
   },
   "areas": [
     {
@@ -1851,9 +1878,9 @@
       },
       "searchText": "engine documents/technical/software/engine debate contracts, scoring, geometry, layout, and animation. animation documents/technical/software/engine/src/animation debate core documents/technical/software/engine/src/debate-core geometry documents/technical/software/engine/src/geometry layout documents/technical/software/engine/src/layout scene geometry documents/technical/software/engine/src/scene-geometry scoring documents/technical/software/engine/src/scoring animationcontracts.ts documents/technical/software/engine/src/animationcontracts.ts",
       "inDiagram": true,
-      "x": 73.33333333333337,
-      "y": 1083,
-      "width": 768.2,
+      "x": 257.3333333333333,
+      "y": 1199,
+      "width": 642.547619047619,
       "height": 556,
       "modules": [
         {
@@ -1871,8 +1898,8 @@
           "fileCount": 9,
           "searchText": "animation documents/technical/software/engine/src/animation",
           "inDiagram": true,
-          "x": 120.33333333333337,
-          "y": 1241,
+          "x": 426.3333333333333,
+          "y": 1327,
           "width": 176,
           "height": 58
         },
@@ -1891,8 +1918,8 @@
           "fileCount": 5,
           "searchText": "debate core documents/technical/software/engine/src/debate-core",
           "inDiagram": true,
-          "x": 218.33333333333337,
-          "y": 1565,
+          "x": 446.8333333333333,
+          "y": 1681,
           "width": 176,
           "height": 58
         },
@@ -1911,8 +1938,8 @@
           "fileCount": 7,
           "searchText": "geometry documents/technical/software/engine/src/geometry",
           "inDiagram": true,
-          "x": 632.4380952380953,
-          "y": 1565,
+          "x": 707.8809523809523,
+          "y": 1681,
           "width": 176,
           "height": 58
         },
@@ -1931,8 +1958,8 @@
           "fileCount": 6,
           "searchText": "layout documents/technical/software/engine/src/layout",
           "inDiagram": true,
-          "x": 317.33333333333337,
-          "y": 1339,
+          "x": 345.93333333333334,
+          "y": 1435,
           "width": 176,
           "height": 58
         },
@@ -1951,8 +1978,8 @@
           "fileCount": 2,
           "searchText": "scene geometry documents/technical/software/engine/src/scene-geometry",
           "inDiagram": true,
-          "x": 390.6666666666667,
-          "y": 1241,
+          "x": 623.3333333333333,
+          "y": 1327,
           "width": 176,
           "height": 58
         },
@@ -1971,8 +1998,8 @@
           "fileCount": 16,
           "searchText": "scoring documents/technical/software/engine/src/scoring",
           "inDiagram": true,
-          "x": 363.5333333333334,
-          "y": 1447,
+          "x": 328.3333333333333,
+          "y": 1553,
           "width": 176,
           "height": 58
         },
@@ -1991,8 +2018,8 @@
           "fileCount": 1,
           "searchText": "animationcontracts.ts documents/technical/software/engine/src/animationcontracts.ts",
           "inDiagram": true,
-          "x": 560.5333333333334,
-          "y": 1447,
+          "x": 527.1666666666667,
+          "y": 1553,
           "width": 221,
           "height": 58
         }
@@ -2005,7 +2032,7 @@
       "path": "components",
       "href": "/technical/software/components/",
       "description": "Reusable React and SVG rendering, including shared brand styles.",
-      "fileCount": 21,
+      "fileCount": 22,
       "packageName": "@reasontracker/components",
       "exports": {
         ".": "./src/index.ts",
@@ -2016,9 +2043,9 @@
       "searchText": "components documents/technical/software/components reusable react and svg rendering, including shared brand styles. brand documents/technical/software/components/src/brand debate graph documents/technical/software/components/src/debate-graph score display documents/technical/software/components/src/score-display",
       "inDiagram": true,
       "x": 67,
-      "y": 750.5,
+      "y": 816.2727272727273,
       "width": 596,
-      "height": 222,
+      "height": 202,
       "modules": [
         {
           "id": "components--brand",
@@ -2036,7 +2063,7 @@
           "searchText": "brand documents/technical/software/components/src/brand",
           "inDiagram": true,
           "x": 471,
-          "y": 898.5,
+          "y": 944.2727272727273,
           "width": 176,
           "height": 58
         },
@@ -2052,11 +2079,11 @@
           "hrefs": [
             "/technical/software/components/src/debate-graph/"
           ],
-          "fileCount": 7,
+          "fileCount": 8,
           "searchText": "debate graph documents/technical/software/components/src/debate-graph",
           "inDiagram": true,
           "x": 277,
-          "y": 898.5,
+          "y": 944.2727272727273,
           "width": 176,
           "height": 58
         },
@@ -2076,7 +2103,7 @@
           "searchText": "score display documents/technical/software/components/src/score-display",
           "inDiagram": true,
           "x": 83,
-          "y": 898.5,
+          "y": 944.2727272727273,
           "width": 176,
           "height": 58
         }
@@ -2089,17 +2116,17 @@
       "path": "videos",
       "href": "/technical/software/videos/",
       "description": "Remotion compositions, episode scripts, and video-owned assets.",
-      "fileCount": 41,
+      "fileCount": 43,
       "packageName": "@reasontracker/video",
       "exports": {
         ".": "./src/index.ts"
       },
       "searchText": "videos documents/technical/software/videos remotion compositions, episode scripts, and video-owned assets. component visualizers documents/technical/software/videos/src/component-visualizers episode script documents/technical/software/videos/src/episode-script episodes documents/technical/software/videos/src/episode0001 documents/technical/software/videos/src/relevancetrapezoidexamples playback documents/technical/software/videos/src/playback root.tsx documents/technical/software/videos/src/root.tsx episoderegistry.ts documents/technical/software/videos/src/episoderegistry.ts index.ts documents/technical/software/videos/src/index.ts",
       "inDiagram": true,
-      "x": 145.66666666666674,
+      "x": 126.66666666666663,
       "y": 12,
-      "width": 602,
-      "height": 612,
+      "width": 574.3333333333334,
+      "height": 632,
       "modules": [
         {
           "id": "videos--component-visualizers",
@@ -2116,7 +2143,7 @@
           "fileCount": 2,
           "searchText": "component visualizers documents/technical/software/videos/src/component-visualizers",
           "inDiagram": true,
-          "x": 555.6666666666667,
+          "x": 476,
           "y": 336,
           "width": 176,
           "height": 58
@@ -2133,10 +2160,10 @@
           "hrefs": [
             "/technical/software/videos/src/episode-script/"
           ],
-          "fileCount": 12,
+          "fileCount": 15,
           "searchText": "episode script documents/technical/software/videos/src/episode-script",
           "inDiagram": true,
-          "x": 205.66666666666674,
+          "x": 186.66666666666663,
           "y": 550,
           "width": 176,
           "height": 58
@@ -2158,7 +2185,7 @@
           "fileCount": 2,
           "searchText": "episodes documents/technical/software/videos/src/episode0001 documents/technical/software/videos/src/relevancetrapezoidexamples",
           "inDiagram": true,
-          "x": 161.66666666666674,
+          "x": 142.66666666666663,
           "y": 434,
           "width": 176,
           "height": 76
@@ -2175,10 +2202,10 @@
           "hrefs": [
             "/technical/software/videos/src/playback/"
           ],
-          "fileCount": 7,
+          "fileCount": 6,
           "searchText": "playback documents/technical/software/videos/src/playback",
           "inDiagram": true,
-          "x": 358.66666666666674,
+          "x": 339.66666666666663,
           "y": 449.42857142857144,
           "width": 176,
           "height": 58
@@ -2198,7 +2225,7 @@
           "fileCount": 1,
           "searchText": "root.tsx documents/technical/software/videos/src/root.tsx",
           "inDiagram": true,
-          "x": 456.66666666666674,
+          "x": 476,
           "y": 238,
           "width": 176,
           "height": 58
@@ -2218,7 +2245,7 @@
           "fileCount": 1,
           "searchText": "episoderegistry.ts documents/technical/software/videos/src/episoderegistry.ts",
           "inDiagram": true,
-          "x": 283.0000000000001,
+          "x": 264,
           "y": 336,
           "width": 194,
           "height": 58
@@ -2238,7 +2265,7 @@
           "fileCount": 1,
           "searchText": "index.ts documents/technical/software/videos/src/index.ts",
           "inDiagram": true,
-          "x": 456.66666666666674,
+          "x": 476,
           "y": 140,
           "width": 176,
           "height": 58
@@ -2257,8 +2284,8 @@
       "exports": {},
       "searchText": "website documents/technical/software/website static website publishing, page augmentations, and site assets. ",
       "inDiagram": true,
-      "x": 787.6666666666667,
-      "y": 454,
+      "x": 782,
+      "y": 474,
       "width": 320,
       "height": 170,
       "modules": []
@@ -2292,8 +2319,8 @@
       "exports": null,
       "searchText": "scripts documents/technical/software/scripts shared workspace tooling and markdown routing rules. generate-architecture-map.mjs documents/technical/software/scripts/generate-architecture-map.mjs maintain-markdown.mjs documents/technical/software/scripts/maintain-markdown.mjs markdown-index-rules.mts documents/technical/software/scripts/markdown-index-rules.mts published-package-assets.mts documents/technical/software/scripts/published-package-assets.mts",
       "inDiagram": true,
-      "x": 700.6666666666667,
-      "y": 714,
+      "x": 695,
+      "y": 774,
       "width": 658.6666666666667,
       "height": 300,
       "modules": [
@@ -2312,8 +2339,8 @@
           "fileCount": 1,
           "searchText": "generate-architecture-map.mjs documents/technical/software/scripts/generate-architecture-map.mjs",
           "inDiagram": true,
-          "x": 958.6666666666667,
-          "y": 842,
+          "x": 953,
+          "y": 902,
           "width": 293,
           "height": 58
         },
@@ -2332,8 +2359,8 @@
           "fileCount": 1,
           "searchText": "maintain-markdown.mjs documents/technical/software/scripts/maintain-markdown.mjs",
           "inDiagram": true,
-          "x": 716.6666666666667,
-          "y": 842,
+          "x": 711,
+          "y": 902,
           "width": 221,
           "height": 58
         },
@@ -2352,8 +2379,8 @@
           "fileCount": 1,
           "searchText": "markdown-index-rules.mts documents/technical/software/scripts/markdown-index-rules.mts",
           "inDiagram": true,
-          "x": 765.1666666666667,
-          "y": 940,
+          "x": 759.5,
+          "y": 1000,
           "width": 248,
           "height": 58
         },
@@ -2372,8 +2399,8 @@
           "fileCount": 1,
           "searchText": "published-package-assets.mts documents/technical/software/scripts/published-package-assets.mts",
           "inDiagram": true,
-          "x": 1059.3333333333335,
-          "y": 940,
+          "x": 1053.6666666666667,
+          "y": 1000,
           "width": 284,
           "height": 58
         }
@@ -2410,7 +2437,7 @@
       "to": "engine",
       "declared": true,
       "count": 0,
-      "typeCount": 8,
+      "typeCount": 9,
       "assetReferences": []
     },
     {
@@ -2418,8 +2445,8 @@
       "from": "videos",
       "to": "components",
       "declared": true,
-      "count": 6,
-      "typeCount": 0,
+      "count": 7,
+      "typeCount": 1,
       "assetReferences": []
     },
     {
@@ -2427,8 +2454,8 @@
       "from": "videos",
       "to": "engine",
       "declared": true,
-      "count": 10,
-      "typeCount": 12,
+      "count": 9,
+      "typeCount": 17,
       "assetReferences": []
     },
     {
@@ -2472,7 +2499,7 @@
       "fromArea": "components",
       "toArea": "engine",
       "count": 0,
-      "typeCount": 1,
+      "typeCount": 2,
       "assetReferences": []
     },
     {
@@ -2572,7 +2599,7 @@
       "fromArea": "engine",
       "toArea": "engine",
       "count": 0,
-      "typeCount": 7,
+      "typeCount": 8,
       "assetReferences": []
     },
     {
@@ -2696,13 +2723,23 @@
       "assetReferences": []
     },
     {
+      "id": "videos--episode-script--components--debate-graph",
+      "from": "videos--episode-script",
+      "to": "components--debate-graph",
+      "fromArea": "videos",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
       "id": "videos--episode-script--engine--animation",
       "from": "videos--episode-script",
       "to": "engine--animation",
       "fromArea": "videos",
       "toArea": "engine",
-      "count": 5,
-      "typeCount": 2,
+      "count": 6,
+      "typeCount": 3,
       "assetReferences": []
     },
     {
@@ -2712,7 +2749,17 @@
       "fromArea": "videos",
       "toArea": "engine",
       "count": 0,
-      "typeCount": 9,
+      "typeCount": 11,
+      "assetReferences": []
+    },
+    {
+      "id": "videos--episode-script--engine--file--animationContracts.ts",
+      "from": "videos--episode-script",
+      "to": "engine--file--animationContracts.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 2,
       "assetReferences": []
     },
     {
@@ -2792,7 +2839,7 @@
       "fromArea": "videos",
       "toArea": "components",
       "count": 1,
-      "typeCount": 0,
+      "typeCount": 1,
       "assetReferences": []
     },
     {
@@ -2811,7 +2858,7 @@
       "to": "engine--animation",
       "fromArea": "videos",
       "toArea": "engine",
-      "count": 3,
+      "count": 1,
       "typeCount": 0,
       "assetReferences": []
     },
@@ -2841,8 +2888,8 @@
       "to": "videos--episode-script",
       "fromArea": "videos",
       "toArea": "videos",
-      "count": 2,
-      "typeCount": 5,
+      "count": 4,
+      "typeCount": 4,
       "assetReferences": []
     },
     {
@@ -2945,6 +2992,23 @@
         {
           "file": "components/src/debate-graph/DebateGraph.tsx",
           "specifier": "./Pipe",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "components/src/debate-graph/DebateGraph.tsx--components/src/debate-graph/resolveClaimTextAlternatives.ts",
+      "from": "path:components/src/debate-graph/DebateGraph.tsx",
+      "to": "path:components/src/debate-graph/resolveClaimTextAlternatives.ts",
+      "fromArea": "components",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "components/src/debate-graph/DebateGraph.tsx",
+          "specifier": "./resolveClaimTextAlternatives",
           "typeOnly": false
         }
       ]
@@ -3166,6 +3230,23 @@
         {
           "file": "components/src/debate-graph/pathGeometrySvg.ts",
           "specifier": "@reasontracker/engine/geometry/path-geometry/buildPathGeometry.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "components/src/debate-graph/resolveClaimTextAlternatives.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:components/src/debate-graph/resolveClaimTextAlternatives.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "components",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "components/src/debate-graph/resolveClaimTextAlternatives.ts",
+          "specifier": "@reasontracker/engine/debate-core/Claim.ts",
           "typeOnly": true
         }
       ]
@@ -4424,6 +4505,23 @@
         {
           "file": "engine/src/layout/resolvePresentationMath.ts",
           "specifier": "../animationContracts.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/layout/resolvePresentationMath.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:engine/src/layout/resolvePresentationMath.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/layout/resolvePresentationMath.ts",
+          "specifier": "../debate-core/Claim.ts",
           "typeOnly": true
         }
       ]
@@ -5755,6 +5853,125 @@
       ]
     },
     {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--components/src/debate-graph/DebateGraph.tsx",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:components/src/debate-graph/DebateGraph.tsx",
+      "fromArea": "videos",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "@reasontracker/components",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--components/src/debate-graph/resolveClaimTextAlternatives.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:components/src/debate-graph/resolveClaimTextAlternatives.ts",
+      "fromArea": "videos",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "@reasontracker/components",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--engine/src/animation/DebateAnimationPlan.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:engine/src/animation/DebateAnimationPlan.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "@reasontracker/engine/animation/DebateAnimationPlan.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--engine/src/animationContracts.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:engine/src/animationContracts.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "@reasontracker/engine/animationContracts.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--videos/src/episode-script/compileEpisodeScript.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "./compileEpisodeScript",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--videos/src/episode-script/compileSceneCamera.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "./compileSceneCamera",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileClaimTextOpacities.ts--videos/src/episode-script/resolveGraphPlayback.ts",
+      "from": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "to": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileClaimTextOpacities.ts",
+          "specifier": "./resolveGraphPlayback",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/episode-script/compileEpisodeScript.ts--engine/src/animation/DebateAnimationPlan.ts",
       "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
       "to": "path:engine/src/animation/DebateAnimationPlan.ts",
@@ -5767,6 +5984,23 @@
         {
           "file": "videos/src/episode-script/compileEpisodeScript.ts",
           "specifier": "@reasontracker/engine/animation/DebateAnimationPlan.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileEpisodeScript.ts--engine/src/animationContracts.ts",
+      "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "to": "path:engine/src/animationContracts.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileEpisodeScript.ts",
+          "specifier": "@reasontracker/engine/animationContracts.ts",
           "typeOnly": true
         }
       ]
@@ -5806,6 +6040,23 @@
       ]
     },
     {
+      "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/compileClaimTextOpacities.ts",
+      "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "to": "path:videos/src/episode-script/compileClaimTextOpacities.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileEpisodeScript.ts",
+          "specifier": "./compileClaimTextOpacities",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/compileGraphActions.ts",
       "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
       "to": "path:videos/src/episode-script/compileGraphActions.ts",
@@ -5823,6 +6074,23 @@
       ]
     },
     {
+      "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/compileSceneCamera.ts",
+      "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "to": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileEpisodeScript.ts",
+          "specifier": "./compileSceneCamera",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/compileSceneObjects.ts",
       "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
       "to": "path:videos/src/episode-script/compileSceneObjects.ts",
@@ -5835,23 +6103,6 @@
         {
           "file": "videos/src/episode-script/compileEpisodeScript.ts",
           "specifier": "./compileSceneObjects",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/episodeScriptConstants.ts",
-      "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
-      "to": "path:videos/src/episode-script/episodeScriptConstants.ts",
-      "fromArea": "videos",
-      "toArea": "videos",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/episode-script/compileEpisodeScript.ts",
-          "specifier": "./episodeScriptConstants",
           "typeOnly": false
         }
       ]
@@ -5886,23 +6137,6 @@
         {
           "file": "videos/src/episode-script/compileEpisodeScript.ts",
           "specifier": "./graphCompilerState",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "videos/src/episode-script/compileEpisodeScript.ts--videos/src/episode-script/graphSceneTargets.ts",
-      "from": "path:videos/src/episode-script/compileEpisodeScript.ts",
-      "to": "path:videos/src/episode-script/graphSceneTargets.ts",
-      "fromArea": "videos",
-      "toArea": "videos",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/episode-script/compileEpisodeScript.ts",
-          "specifier": "./graphSceneTargets",
           "typeOnly": false
         }
       ]
@@ -6163,6 +6397,91 @@
       ]
     },
     {
+      "id": "videos/src/episode-script/compileSceneCamera.ts--videos/src/episode-script/compileEpisodeScript.ts",
+      "from": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileSceneCamera.ts",
+          "specifier": "./compileEpisodeScript",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileSceneCamera.ts--videos/src/episode-script/episodeScriptSpec.ts",
+      "from": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "to": "path:videos/src/episode-script/episodeScriptSpec.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileSceneCamera.ts",
+          "specifier": "./episodeScriptSpec",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileSceneCamera.ts--videos/src/episode-script/graphSceneTargets.ts",
+      "from": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "to": "path:videos/src/episode-script/graphSceneTargets.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileSceneCamera.ts",
+          "specifier": "./graphSceneTargets",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileSceneCamera.ts--videos/src/episode-script/resolveGraphPlayback.ts",
+      "from": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "to": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileSceneCamera.ts",
+          "specifier": "./resolveGraphPlayback",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileSceneCamera.ts--videos/src/episode-script/sceneObjectPlayback.ts",
+      "from": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "to": "path:videos/src/episode-script/sceneObjectPlayback.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileSceneCamera.ts",
+          "specifier": "./sceneObjectPlayback",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/episode-script/compileSceneObjects.ts--videos/src/episode-script/compileEpisodeScript.ts",
       "from": "path:videos/src/episode-script/compileSceneObjects.ts",
       "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
@@ -6401,6 +6720,57 @@
       ]
     },
     {
+      "id": "videos/src/episode-script/resolveGraphPlayback.ts--engine/src/animation/DebateAnimationPlan.ts",
+      "from": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "to": "path:engine/src/animation/DebateAnimationPlan.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/resolveGraphPlayback.ts",
+          "specifier": "@reasontracker/engine/animation/DebateAnimationPlan.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/resolveGraphPlayback.ts--videos/src/episode-script/compileEpisodeScript.ts",
+      "from": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/resolveGraphPlayback.ts",
+          "specifier": "./compileEpisodeScript",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/resolveGraphPlayback.ts--videos/src/episode-script/episodeScriptConstants.ts",
+      "from": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "to": "path:videos/src/episode-script/episodeScriptConstants.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/resolveGraphPlayback.ts",
+          "specifier": "./episodeScriptConstants",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/episode-script/sceneObjectPlayback.ts--videos/src/episode-script/compileEpisodeScript.ts",
       "from": "path:videos/src/episode-script/sceneObjectPlayback.ts",
       "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
@@ -6430,6 +6800,23 @@
         {
           "file": "videos/src/episode-script/sceneObjectPlayback.ts",
           "specifier": "../episode-script/episodeScriptSpec",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/scheduleEpisodeActions.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:videos/src/episode-script/scheduleEpisodeActions.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/scheduleEpisodeActions.ts",
+          "specifier": "@reasontracker/engine/debate-core/Claim.ts",
           "typeOnly": true
         }
       ]
@@ -6499,6 +6886,23 @@
           "file": "videos/src/episode-script/scheduleEpisodeActions.ts",
           "specifier": "./textDuration",
           "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/textDuration.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:videos/src/episode-script/textDuration.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/textDuration.ts",
+          "specifier": "@reasontracker/engine/debate-core/Claim.ts",
+          "typeOnly": true
         }
       ]
     },
@@ -6656,23 +7060,6 @@
       ]
     },
     {
-      "id": "videos/src/playback/DeclarativeEpisode.tsx--engine/src/animation/DebateAnimationPlan.ts",
-      "from": "path:videos/src/playback/DeclarativeEpisode.tsx",
-      "to": "path:engine/src/animation/DebateAnimationPlan.ts",
-      "fromArea": "videos",
-      "toArea": "engine",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/playback/DeclarativeEpisode.tsx",
-          "specifier": "@reasontracker/engine/animation/DebateAnimationPlan.ts",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
       "id": "videos/src/playback/DeclarativeEpisode.tsx--videos/src/episode-script/compileEpisodeScript.ts",
       "from": "path:videos/src/playback/DeclarativeEpisode.tsx",
       "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
@@ -6685,6 +7072,40 @@
         {
           "file": "videos/src/playback/DeclarativeEpisode.tsx",
           "specifier": "../episode-script/compileEpisodeScript",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/playback/DeclarativeEpisode.tsx--videos/src/episode-script/compileSceneCamera.ts",
+      "from": "path:videos/src/playback/DeclarativeEpisode.tsx",
+      "to": "path:videos/src/episode-script/compileSceneCamera.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/playback/DeclarativeEpisode.tsx",
+          "specifier": "../episode-script/compileSceneCamera",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "videos/src/playback/DeclarativeEpisode.tsx--videos/src/episode-script/resolveGraphPlayback.ts",
+      "from": "path:videos/src/playback/DeclarativeEpisode.tsx",
+      "to": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/playback/DeclarativeEpisode.tsx",
+          "specifier": "../episode-script/resolveGraphPlayback",
           "typeOnly": false
         }
       ]
@@ -6736,23 +7157,6 @@
         {
           "file": "videos/src/playback/DeclarativeEpisode.tsx",
           "specifier": "./ScreenFillClaim",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "videos/src/playback/DeclarativeEpisode.tsx--videos/src/playback/sceneCamera.ts",
-      "from": "path:videos/src/playback/DeclarativeEpisode.tsx",
-      "to": "path:videos/src/playback/sceneCamera.ts",
-      "fromArea": "videos",
-      "toArea": "videos",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/playback/DeclarativeEpisode.tsx",
-          "specifier": "./sceneCamera",
           "typeOnly": false
         }
       ]
@@ -6826,19 +7230,19 @@
       ]
     },
     {
-      "id": "videos/src/playback/ScreenFillClaim.tsx--engine/src/animation/DebateAnimationPlan.ts",
+      "id": "videos/src/playback/ScreenFillClaim.tsx--components/src/debate-graph/DebateGraph.tsx",
       "from": "path:videos/src/playback/ScreenFillClaim.tsx",
-      "to": "path:engine/src/animation/DebateAnimationPlan.ts",
+      "to": "path:components/src/debate-graph/DebateGraph.tsx",
       "fromArea": "videos",
-      "toArea": "engine",
-      "count": 1,
-      "typeCount": 0,
+      "toArea": "components",
+      "count": 0,
+      "typeCount": 1,
       "assetReferences": [],
       "imports": [
         {
           "file": "videos/src/playback/ScreenFillClaim.tsx",
-          "specifier": "@reasontracker/engine/animation/DebateAnimationPlan.ts",
-          "typeOnly": false
+          "specifier": "@reasontracker/components",
+          "typeOnly": true
         }
       ]
     },
@@ -6860,6 +7264,23 @@
       ]
     },
     {
+      "id": "videos/src/playback/ScreenFillClaim.tsx--videos/src/episode-script/resolveGraphPlayback.ts",
+      "from": "path:videos/src/playback/ScreenFillClaim.tsx",
+      "to": "path:videos/src/episode-script/resolveGraphPlayback.ts",
+      "fromArea": "videos",
+      "toArea": "videos",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/playback/ScreenFillClaim.tsx",
+          "specifier": "../episode-script/resolveGraphPlayback",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "videos/src/playback/ScreenFillClaim.tsx--videos/src/playback/DebateAnimationSurface.tsx",
       "from": "path:videos/src/playback/ScreenFillClaim.tsx",
       "to": "path:videos/src/playback/DebateAnimationSurface.tsx",
@@ -6873,40 +7294,6 @@
           "file": "videos/src/playback/ScreenFillClaim.tsx",
           "specifier": "./DebateAnimationSurface",
           "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "videos/src/playback/sceneCamera.ts--videos/src/episode-script/compileEpisodeScript.ts",
-      "from": "path:videos/src/playback/sceneCamera.ts",
-      "to": "path:videos/src/episode-script/compileEpisodeScript.ts",
-      "fromArea": "videos",
-      "toArea": "videos",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/playback/sceneCamera.ts",
-          "specifier": "../episode-script/compileEpisodeScript",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "videos/src/playback/sceneCamera.ts--videos/src/episode-script/episodeScriptSpec.ts",
-      "from": "path:videos/src/playback/sceneCamera.ts",
-      "to": "path:videos/src/episode-script/episodeScriptSpec.ts",
-      "fromArea": "videos",
-      "toArea": "videos",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/playback/sceneCamera.ts",
-          "specifier": "../episode-script/episodeScriptSpec",
-          "typeOnly": true
         }
       ]
     },

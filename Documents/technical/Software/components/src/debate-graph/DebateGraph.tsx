@@ -4,7 +4,11 @@ import type {
 	DebateAnimationPlan,
 	DebateFrame,
 } from "@reasontracker/engine/animation/DebateAnimationPlan.ts";
-import type { PlannerOptions } from "@reasontracker/engine/animationContracts.ts";
+import type {
+	ClaimFrameState,
+	PlannerOptions,
+	PresentationClaimOccurrenceId,
+} from "@reasontracker/engine/animationContracts.ts";
 import type { DebateSceneGeometry } from "@reasontracker/engine/scene-geometry/resolveDebateSceneGeometry.ts";
 import { DeliveryAggregator } from "./DeliveryAggregator";
 import { Pipe } from "./Pipe";
@@ -13,14 +17,30 @@ import {
 	debateGraphSideColor,
 } from "./visualConstants";
 import { ClaimMarkdown, type ClaimTextReveal } from "./ClaimMarkdown";
+import {
+	resolveClaimTextAlternatives,
+	resolveClaimTextLevel,
+	type ClaimTextAlternative,
+} from "./resolveClaimTextAlternatives";
 
 const COLORS = DEBATE_GRAPH_COLORS;
 const CLAIM_TEXT_FONT_SIZE = 18;
+const CLAIM_TEXT_LINE_HEIGHT = 1.08;
 const SCORELESS_CLAIM_TEXT_SCALE = 1.3;
+const CLAIM_CARD_PADDING_TOP = 16;
+const CLAIM_CARD_PADDING_X = 20;
+const CLAIM_CARD_PADDING_BOTTOM = 14;
+/** Rendered height of the score group, including its top margin, reserved below claim text. */
+const SCORE_GROUP_HEIGHT = 51;
 export type { ClaimTextReveal } from "./ClaimMarkdown";
 
 export type DebateGraphProps = {
 	bounds: DebateAnimationPlan["bounds"]
+	/**
+	 * Per claim occurrence, the opacity of each text alternative in shortest-first order.
+	 * Claims without an entry show the alternative chosen from `viewScale` at full opacity.
+	 */
+	claimTextOpacities?: Readonly<Record<PresentationClaimOccurrenceId, readonly number[]>>
 	claimTextReveals?: Readonly<Record<string, ClaimTextReveal>>
 	diagnostics?: boolean
 	foregroundClaimIds?: ReadonlySet<ClaimId>
@@ -29,10 +49,13 @@ export type DebateGraphProps = {
 	options: PlannerOptions
 	scoreless?: boolean
 	showClaimScore?: (claimId: ClaimId) => boolean
+	/** Screen pixels per graph unit; claim text alternatives are chosen from the resulting on-screen claim size. */
+	viewScale: number
 };
 
 export function DebateGraph({
 	bounds,
+	claimTextOpacities,
 	claimTextReveals,
 	diagnostics = false,
 	foregroundClaimIds,
@@ -41,6 +64,7 @@ export function DebateGraph({
 	options,
 	scoreless = false,
 	showClaimScore,
+	viewScale,
 }: DebateGraphProps) {
 	const claims = Object.values(frame.claims).sort((left, right) =>
 		Number(foregroundClaimIds?.has(left.claimId) ?? false)
@@ -85,6 +109,20 @@ export function DebateGraph({
 
 						const color = debateGraphSideColor(claim.displaySide);
 						const outlineWidth = claimGeometry.outlineWidth;
+						const showScore = showClaimScore?.(claim.claimId) ?? true;
+						const textAlternatives = resolveClaimCardTextAlternatives(claim, options, scoreless, showScore);
+						const textOpacities = claimTextOpacities?.[claim.id]
+							?? resolveSingleLevelOpacities(resolveClaimTextLevel(textAlternatives, viewScale * claim.scale));
+						const textLayers = textAlternatives
+							.map((alternative, level) => ({
+								...alternative,
+								level,
+								// Levels past the last alternative belong to the longest one.
+								opacity: level === textAlternatives.length - 1
+									? textOpacities.slice(level).reduce((sum, opacity) => sum + opacity, 0)
+									: textOpacities[level] ?? 0,
+							}))
+							.filter((layer) => layer.opacity > 0);
 						return (
 							<g
 								data-claim-id={String(claim.claimId)}
@@ -118,17 +156,22 @@ export function DebateGraph({
 											width: options.claimWidth,
 										}}
 									>
-										<div
-											style={{
-												...claimContentStyle,
-												fontSize: scoreless
-													? CLAIM_TEXT_FONT_SIZE * SCORELESS_CLAIM_TEXT_SCALE
-													: CLAIM_TEXT_FONT_SIZE,
-											}}
-										>
-											<ClaimMarkdown content={claim.displayContent} reveal={claimTextReveals?.[claim.claimId]} />
+										<div style={claimContentStyle}>
+											{textLayers.map((layer, index) => (
+												<div
+													key={layer.level}
+													style={{
+														...claimTextLayerStyle,
+														...(index > 0 ? overlayClaimTextLayerStyle : {}),
+														fontSize: layer.fontSize,
+														opacity: layer.opacity,
+													}}
+												>
+													<ClaimMarkdown content={layer.text} reveal={claimTextReveals?.[claim.claimId]} />
+												</div>
+											))}
 										</div>
-										{showClaimScore?.(claim.claimId) ?? true
+										{showScore
 											? (
 												<div style={scoreGroupStyle}>
 													<div style={scoreStyle}>{Math.round(claim.value * 100)}%</div>
@@ -157,6 +200,31 @@ export function DebateGraph({
 	);
 }
 
+/** A claim card's text alternatives, shortest first, sized for the card text area `DebateGraph` renders. */
+export function resolveClaimCardTextAlternatives(
+	claim: ClaimFrameState,
+	options: PlannerOptions,
+	scoreless: boolean,
+	showScore: boolean,
+): ClaimTextAlternative[] {
+	return resolveClaimTextAlternatives({
+		baseFontSize: scoreless
+			? CLAIM_TEXT_FONT_SIZE * SCORELESS_CLAIM_TEXT_SCALE
+			: CLAIM_TEXT_FONT_SIZE,
+		content: claim.displayContent,
+		lineHeight: CLAIM_TEXT_LINE_HEIGHT,
+		textAreaHeight: options.claimHeight
+			- CLAIM_CARD_PADDING_TOP
+			- CLAIM_CARD_PADDING_BOTTOM
+			- (showScore ? SCORE_GROUP_HEIGHT : 0),
+		textAreaWidth: options.claimWidth - (CLAIM_CARD_PADDING_X * 2),
+	});
+}
+
+function resolveSingleLevelOpacities(level: number): number[] {
+	return Array.from({ length: level + 1 }, (_, index) => index === level ? 1 : 0);
+}
+
 const rootStyle: CSSProperties = {
 	height: "100%",
 	overflow: "hidden",
@@ -177,19 +245,29 @@ const claimCardStyle: CSSProperties = {
 	fontFamily: '"Space Grotesk", "Bahnschrift", sans-serif',
 	fontWeight: 650,
 	justifyContent: "space-between",
-	lineHeight: 1.08,
+	lineHeight: CLAIM_TEXT_LINE_HEIGHT,
 	overflow: "hidden",
-	padding: "16px 20px 14px",
+	padding: `${CLAIM_CARD_PADDING_TOP}px ${CLAIM_CARD_PADDING_X}px ${CLAIM_CARD_PADDING_BOTTOM}px`,
 	transformOrigin: "top left",
 };
 
 const claimContentStyle: CSSProperties = {
-	display: "-webkit-box",
-	fontSize: CLAIM_TEXT_FONT_SIZE,
 	fontWeight: 600,
+	position: "relative",
+};
+
+const claimTextLayerStyle: CSSProperties = {
+	display: "-webkit-box",
 	overflow: "hidden",
 	WebkitBoxOrient: "vertical",
 	WebkitLineClamp: 5,
+};
+
+const overlayClaimTextLayerStyle: CSSProperties = {
+	left: 0,
+	position: "absolute",
+	top: 0,
+	width: "100%",
 };
 
 const scoreGroupStyle: CSSProperties = {

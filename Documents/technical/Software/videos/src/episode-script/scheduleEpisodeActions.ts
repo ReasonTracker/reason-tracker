@@ -1,3 +1,5 @@
+import type { ClaimContent } from "@reasontracker/engine/debate-core/Claim.ts";
+
 import type {
 	CompiledScreenFill,
 	ScheduledEpisodeAction,
@@ -135,34 +137,34 @@ function resolveDurationInSeconds(action: EpisodeOperation): number {
 	if (duration !== "text") {
 		return duration;
 	}
-	const text = getDurationText(action);
-	if (text === undefined) {
+	const texts = getDurationTexts(action);
+	if (texts === undefined) {
 		throw new Error(`Action ${action.type} uses a text duration without text content.`);
 	}
-	return calculateTextDurationSeconds(text);
+	return texts.reduce((total, text) => total + calculateTextDurationSeconds(text), 0);
 }
 
 function resolveDefaultDuration(action: EpisodeOperation): Duration {
 	switch (action.type) {
 		case "graph.patch":
 		case "graph.set":
-			return getDurationText(action) === undefined ? DEFAULT_DURATION[action.type] : "text";
+			return getDurationTexts(action) === undefined ? DEFAULT_DURATION[action.type] : "text";
 		default:
 			return DEFAULT_DURATION[action.type];
 	}
 }
 
-function getDurationText(action: EpisodeOperation): string | undefined {
+function getDurationTexts(action: EpisodeOperation): readonly ClaimContent[] | undefined {
 	switch (action.type) {
 		case "captions.show":
 		case "graph.addClaim":
-			return action.text;
+			return [action.text];
 		case "graph.create":
-			return [action.mainClaim.text, ...(action.claims ?? []).map((claim) => claim.text)].join("");
+			return [action.mainClaim.text, ...(action.claims ?? []).map((claim) => claim.text)];
 		case "graph.patch":
 		case "graph.set": {
-			const text = action.claims.flatMap((claim) => claim.text === undefined ? [] : [claim.text]).join("");
-			return text || undefined;
+			const texts = action.claims.flatMap((claim) => claim.text === undefined ? [] : [claim.text]);
+			return texts.length > 0 ? texts : undefined;
 		}
 		default:
 			return undefined;

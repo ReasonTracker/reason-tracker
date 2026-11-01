@@ -1,4 +1,4 @@
-import { DebateGraph } from "@reasontracker/components";
+import { DebateGraph, type DebateGraphProps } from "@reasontracker/components";
 import type { ClaimId } from "@reasontracker/engine/debate-core/Claim.ts";
 import {
 	resolveAnimationFrame,
@@ -13,6 +13,7 @@ import type { ClaimTextReveal } from "../episode-script/compileEpisodeScript";
 
 export type DebateAnimationSurfaceProps = {
 	claimScoreVisibility: Readonly<Record<string, boolean>>
+	claimTextOpacities: DebateGraphProps["claimTextOpacities"]
 	claimTextReveals: Readonly<Record<string, ClaimTextReveal>>
 	frameOverride?: DebateFrame
 	foregroundClaimIds?: ReadonlySet<ClaimId>
@@ -21,10 +22,13 @@ export type DebateAnimationSurfaceProps = {
 	renderBounds?: DebateAnimationPlan["bounds"]
 	stepId?: AnimationStepId
 	stepProgress: number
+	/** Screen pixels per graph unit. */
+	viewScale: number
 };
 
 export function DebateAnimationSurface({
 	claimScoreVisibility,
+	claimTextOpacities,
 	claimTextReveals,
 	frameOverride,
 	foregroundClaimIds,
@@ -33,6 +37,7 @@ export function DebateAnimationSurface({
 	renderBounds,
 	stepId,
 	stepProgress,
+	viewScale,
 }: DebateAnimationSurfaceProps) {
 	const currentFrame = useCurrentFrame();
 	const frame = useMemo(() => frameOverride ?? (stepId
@@ -45,6 +50,7 @@ export function DebateAnimationSurface({
 	return (
 		<DebateGraph
 			bounds={renderBounds ?? plan.bounds}
+			claimTextOpacities={claimTextOpacities}
 			claimTextReveals={Object.fromEntries(
 				Object.entries(claimTextReveals).map(([claimId, reveal]) => [claimId, {
 					progress: resolveClaimTextRevealProgress(currentFrame, reveal),
@@ -56,6 +62,7 @@ export function DebateAnimationSurface({
 			frame={frame}
 			geometry={geometry}
 			options={plan.options}
+			viewScale={viewScale}
 		/>
 	);
 }

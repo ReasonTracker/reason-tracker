@@ -1,6 +1,7 @@
 import type { ClaimId } from "@reasontracker/engine/debate-core/Claim.ts";
 import type { DebateCore } from "@reasontracker/engine/debate-core/Debate.ts";
 import type { AnimationStepId, DebateAnimationPlan } from "@reasontracker/engine/animation/DebateAnimationPlan.ts";
+import type { PresentationClaimOccurrenceId } from "@reasontracker/engine/animationContracts.ts";
 
 import {
 	episodeScriptSpecSchema,
@@ -11,24 +12,17 @@ import {
 	type CssStyle,
 	type ObjectLayout,
 } from "./episodeScriptSpec";
+import { compileClaimTextOpacities } from "./compileClaimTextOpacities";
+import { compileSceneCamera } from "./compileSceneCamera";
 import { compileSceneObjects } from "./compileSceneObjects";
 import { compileGraphActions } from "./compileGraphActions";
 import { claimId } from "./graphCompilerState";
-import { resolveGraphSceneTargets } from "./graphSceneTargets";
-import {
-	GRAPH_PHASES,
-	SCREEN_FILL_GRAPH_PHASES,
-} from "./episodeScriptConstants";
 import {
 	resolveScreenFillTimingInFrames,
 	scheduleActions,
 } from "./scheduleEpisodeActions";
-import {
-	resolveObjectLayoutBounds,
-	resolveSceneObjectStates,
-} from "./sceneObjectPlayback";
 
-export { resolveSceneObjectStates };
+export { resolveSceneObjectStates } from "./sceneObjectPlayback";
 
 const SUPPORTED_ACTION_TYPES = [
 	"balance.add",
@@ -108,6 +102,27 @@ export type SceneTarget = {
 	bounds: { minX: number; minY: number; width: number; height: number }
 };
 
+export type CameraBounds = SceneTarget["bounds"];
+
+export type CompiledSceneCamera = {
+	initialBounds: CameraBounds
+	/** Transitions of one frame or less cut straight to their bounds. */
+	transitions: readonly {
+		bounds: CameraBounds
+		durationInFrames: number
+		from: number
+	}[]
+};
+
+/** Per claim occurrence, the opacity of each text alternative in shortest-first order. */
+export type ClaimTextOpacities = Readonly<Record<PresentationClaimOccurrenceId, readonly number[]>>;
+
+/** Claim text opacities per episode frame for each graph surface; frames without the surface are `undefined`. */
+export type CompiledClaimTextOpacities = {
+	graph: readonly (ClaimTextOpacities | undefined)[]
+	screenFill: readonly (ClaimTextOpacities | undefined)[]
+};
+
 export type CompiledSceneObjectTransition = {
 	durationInFrames: number
 	from: number
@@ -132,7 +147,8 @@ export type GraphPlayback = {
 	stepProgress: number
 };
 
-export type CompiledEpisodeScript = {
+/** The compiled episode that camera and claim text planning read. */
+export type CompiledEpisodeTimeline = {
 	actions: readonly ScheduledEpisodeAction[]
 	composition: EpisodeScriptSpec["settings"]["composition"]
 	durationInFrames: number
@@ -140,6 +156,11 @@ export type CompiledEpisodeScript = {
 	claimTextReveals: Readonly<Record<ClaimId, ClaimTextReveal>>
 	sceneObjects: readonly CompiledSceneObject[]
 	spec: EpisodeScriptSpec
+};
+
+export type CompiledEpisodeScript = CompiledEpisodeTimeline & {
+	camera: CompiledSceneCamera
+	claimTextOpacities: CompiledClaimTextOpacities
 };
 
 export function compileEpisodeScript(
@@ -156,8 +177,7 @@ export function compileEpisodeScript(
 	const claimTextReveals = compileClaimTextReveals(actions, spec.settings.composition.fps);
 	const sceneObjects = compileSceneObjects(actions, mediaAssets);
 	assertUniqueSceneTargetRoots(graphAnimations, sceneObjects);
-
-	return {
+	const timeline: CompiledEpisodeTimeline = {
 		actions,
 		claimTextReveals,
 		composition: spec.settings.composition,
@@ -165,6 +185,13 @@ export function compileEpisodeScript(
 		graphAnimations,
 		sceneObjects,
 		spec,
+	};
+	const camera = compileSceneCamera(timeline);
+
+	return {
+		...timeline,
+		camera,
+		claimTextOpacities: compileClaimTextOpacities(timeline, camera),
 	};
 }
 
@@ -251,23 +278,6 @@ function getEpisodeActionType(input: unknown, actionIndex: number): unknown {
 	return action && typeof action === "object" ? (action as { type?: unknown }).type : undefined;
 }
 
-export function resolveSceneTargets(
-	episode: CompiledEpisodeScript,
-	frame: number,
-): readonly SceneTarget[] {
-	const sceneObjectTargets = resolveSceneObjectStates(episode, frame).map((sceneObject): SceneTarget => {
-		return {
-			anchor: sceneObject.anchor,
-			bounds: resolveObjectLayoutBounds(sceneObject.layout),
-			id: sceneObject.key,
-		};
-	});
-	const playback = resolveGraphPlayback(episode, frame);
-	return playback
-		? [...sceneObjectTargets, ...resolveGraphSceneTargets(playback)]
-		: sceneObjectTargets;
-}
-
 function compileClaimTextReveals(
 	actions: readonly ScheduledEpisodeAction[],
 	fps: number,
@@ -307,90 +317,4 @@ function requireClaimTextReveal(
 		throw new Error(`Action ${action.index} enables textReveal but has no duration.`);
 	}
 	return { durationInFrames, from: action.from };
-}
-
-export function resolveGraphPlayback(
-	episode: CompiledEpisodeScript,
-	frame: number,
-): GraphPlayback | undefined {
-	let animation: CompiledGraphAnimation | undefined;
-	for (const candidate of episode.graphAnimations) {
-		if (candidate.from <= frame) {
-			animation = candidate;
-		}
-	}
-	if (!animation) {
-		return undefined;
-	}
-	if (animation.screenFill) {
-		return resolveScreenFillPlayback(animation, frame);
-	}
-
-	if (frame >= animation.from + animation.durationInFrames) {
-		return { animation, stepId: "wave", stepProgress: 1 };
-	}
-
-	const lastAnimationFrame = Math.max(0, animation.durationInFrames - 1);
-	const animationFrame = Math.min(lastAnimationFrame, Math.max(0, frame - animation.from));
-	let accumulatedWeight = 0;
-	let phaseStartFrame = 0;
-	for (const [step, weight] of GRAPH_PHASES) {
-		accumulatedWeight += weight;
-		const phaseEndFrame = step === "wave"
-			? lastAnimationFrame
-			: Math.round(accumulatedWeight * lastAnimationFrame);
-		if (animationFrame < phaseEndFrame || step === "wave") {
-			const phaseDuration = phaseEndFrame - phaseStartFrame;
-			return {
-				animation,
-				stepId: step,
-				stepProgress: phaseDuration <= 0
-					? 1
-					: Math.min(1, Math.max(
-						0,
-						(animationFrame - phaseStartFrame) / phaseDuration,
-					)),
-			};
-		}
-		phaseStartFrame = phaseEndFrame;
-	}
-
-	return { animation, stepId: "wave", stepProgress: 1 };
-}
-
-function resolveScreenFillPlayback(
-	animation: CompiledGraphAnimation,
-	frame: number,
-): GraphPlayback {
-	const screenFill = animation.screenFill;
-	if (!screenFill) {
-		throw new Error("Expected a screen-fill graph animation.");
-	}
-	let elapsedFrame = Math.max(0, frame - animation.from);
-	for (const [stage, durationInFrames] of [
-		["reveal", screenFill.revealDurationInFrames],
-		["hold", screenFill.holdDurationInFrames],
-		["settle", screenFill.settleDurationInFrames],
-	] as const) {
-		if (durationInFrames > 0 && elapsedFrame < durationInFrames) {
-			return {
-				animation,
-				screenFill: { progress: elapsedFrame / Math.max(1, durationInFrames - 1), stage },
-				stepProgress: 0,
-			};
-		}
-		elapsedFrame -= durationInFrames;
-	}
-	for (const stepId of SCREEN_FILL_GRAPH_PHASES) {
-		const durationInFrames = screenFill.graphPhaseDurationInFrames[stepId];
-		if (durationInFrames > 0 && elapsedFrame < durationInFrames) {
-			return {
-				animation,
-				stepId,
-				stepProgress: elapsedFrame / Math.max(1, durationInFrames - 1),
-			};
-		}
-		elapsedFrame -= durationInFrames;
-	}
-	return { animation, stepId: "wave", stepProgress: 1 };
 }

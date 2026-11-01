@@ -1,4 +1,4 @@
-import type { ClaimId } from "./debate-core/Claim.ts";
+import type { ClaimContent, ClaimId } from "./debate-core/Claim.ts";
 import type {
 	ConfidenceConnectorId,
 	RelevanceConnectorId,
@@ -31,13 +31,13 @@ export type PresentationSide = "proMain" | "conMain";
 
 export type ClaimFrameState = {
 	claimId: ClaimId
-	derivedContent: string
+	derivedContent: ClaimContent
 	derivedSide: PresentationSide
-	displayContent: string
+	displayContent: ClaimContent
 	displaySide: PresentationSide
 	id: PresentationClaimOccurrenceId
 	opacity: number
-	originalContent: string
+	originalContent: ClaimContent
 	originalSide: PresentationSide
 	originalValue: number
 	position: Point
