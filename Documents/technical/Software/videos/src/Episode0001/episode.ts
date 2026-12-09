@@ -150,7 +150,7 @@ const episode = {
 			key: "implementationCosts",
 			text: [
 				"💰",
-				"💰 $0.5–1B cost",
+				"💰 $1B cost",
 				"$500M–$1B to implement",
 				"$500 million to $1 billion to implement the change. <small>[ Projected for the comparable 2007 U.S. daylight saving time rule change. ]</small>",
 			],
@@ -288,8 +288,7 @@ const episode = {
 				objects: [
 					"argumentGraph",
 				],
-				"zoom%": 88,
-				"y%": -6,
+				"zoom%": 91,
 			},
 			offsetSeconds: -2,
 			duration: 4,

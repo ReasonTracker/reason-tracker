@@ -14,11 +14,21 @@ import type {
 } from "../animationContracts.ts";
 import type { Point } from "../geometry/Point.ts";
 import { calculateConnectorCorridor } from "../geometry/calculateConnectorCorridor.ts";
-import { dotProduct, normalizePoint } from "../geometry/path-geometry/pathGeometryMath.ts";
+import { fitPathGeometryCorners } from "../geometry/path-geometry/buildPathGeometry.ts";
+import {
+	crossProduct,
+	dotProduct,
+	leftNormal,
+	normalizePoint,
+	rightNormal,
+} from "../geometry/path-geometry/pathGeometryMath.ts";
 import type { ResolvedPresentationMath } from "./resolvePresentationMath.ts";
+import type { PackingTrace, PackingTraceSlice, PackingTraceSliceSource } from "./PackingTrace.ts";
 
 /** Smallest rendered width or length treated as nonzero by contour packing. */
 const CONTOUR_GEOMETRY_EPSILON = 1e-6;
+/** Longest fillet arc length approximated by one contour chord. */
+const CONTOUR_ARC_SAMPLE_LENGTH_PX = 12;
 /**
  * Steepest angle, measured from horizontal, of the aggregator's slanted sides. When the
  * incoming relevance connectors are too narrow to span the height change at this angle,
@@ -33,9 +43,14 @@ type ClaimContourSlice = {
 	bottomAtRight: number
 	left: number
 	right: number
+	/** Owner of the reserved space; read only by the packing trace. */
+	source?: PackingTraceSliceSource
 	topAtLeft: number
 	topAtRight: number
 };
+
+/** A contour slice paired with the column-local center offset of the item that owns it. */
+type OffsetContourSlice = ClaimContourSlice & { yOffset: number };
 
 /** Rendered geometry in a claim subtree, relative to its root claim. */
 type ClaimContour = ClaimContourSlice[];
@@ -52,6 +67,8 @@ export function buildDebateFrame(args: {
 	debateCore: DebateCore
 	options: PlannerOptions
 	origin?: Point
+	/** Debug collector; when present, each packed column is appended in layout order. */
+	packingTrace?: PackingTrace
 	resolvedMath: ResolvedPresentationMath
 	visualScales?: Partial<Record<PresentationClaimOccurrenceId, number>>
 }): DebateFrame {
@@ -62,6 +79,16 @@ export function buildDebateFrame(args: {
 	};
 	const measuredContours = new Map<PresentationClaimOccurrenceId, ClaimContour>();
 	const resolvedColumns = new Map<PresentationClaimOccurrenceId, ColumnPlacement[]>();
+	/** Column-local packing details, converted to scene coordinates once the column is laid out. */
+	const columnTraceItems = new Map<PresentationClaimOccurrenceId, Array<{
+		binding?: { lower: OffsetContourSlice; upper: OffsetContourSlice; x: number }
+		claimOccurrenceId: PresentationClaimOccurrenceId
+		connectorType: "confidence" | "relevance"
+		laneGap: number
+		minimumDistanceFromPrevious: number
+		packedCenter: number
+		preferredCenter: number
+	}>>();
 
 	const resolveClaimLaneGap = (
 		firstClaimOccurrenceId: PresentationClaimOccurrenceId,
@@ -181,25 +208,48 @@ export function buildDebateFrame(args: {
 			};
 		}
 
-		const centers = resolvePackedCenters(items.map((item, index) => {
+		const separations = items.map((item, index) => {
 			const previous = items[index - 1];
+			const laneGap = previous
+				? resolveClaimLaneGap(previous.claimOccurrenceId, item.claimOccurrenceId)
+				: 0;
 			return {
-				minimumDistanceFromPrevious: previous
-					? resolveContourSeparation(
-						previous.contour,
-						item.contour,
-						resolveClaimLaneGap(previous.claimOccurrenceId, item.claimOccurrenceId),
-					)
-					: 0,
-				preferredCenter: item.preferredCenter,
+				laneGap,
+				...(previous
+					? resolveContourSeparation(previous.contour, item.contour, laneGap)
+					: { distance: 0 }),
 			};
-		}));
+		});
+		const centers = resolvePackedCenters(items.map((item, index) => ({
+			minimumDistanceFromPrevious: separations[index]!.distance,
+			preferredCenter: item.preferredCenter,
+		})));
 		const column = items.map((item, index) => ({
 			center: centers[index] ?? item.preferredCenter,
 			claimOccurrenceId: item.claimOccurrenceId,
 			connectorType: item.connectorType,
 			targetSideOffset: item.targetSideOffset,
 		}));
+		if (args.packingTrace) {
+			columnTraceItems.set(claimOccurrenceId, items.map((item, index) => {
+				const separation = separations[index]!;
+				const center = column[index]!.center;
+				const previousCenter = column[index - 1]?.center ?? 0;
+				return {
+					binding: separation.binding && {
+						lower: { ...separation.binding.lower, yOffset: center },
+						upper: { ...separation.binding.upper, yOffset: previousCenter },
+						x: separation.binding.x,
+					},
+					claimOccurrenceId: item.claimOccurrenceId,
+					connectorType: item.connectorType,
+					laneGap: separation.laneGap,
+					minimumDistanceFromPrevious: separation.distance,
+					packedCenter: center,
+					preferredCenter: item.preferredCenter,
+				};
+			}));
+		}
 		resolvedColumns.set(claimOccurrenceId, column);
 		return column;
 	};
@@ -219,6 +269,7 @@ export function buildDebateFrame(args: {
 		const aggregatorWidth = resolveAggregatorWidth(claimOccurrenceId);
 		const contour: ClaimContour = [];
 		addContourRectangle(contour, 0, claimWidth, -claimHalfHeight, claimHalfHeight);
+		tagContourSlices(contour, 0, { claimOccurrenceId, part: "claim" });
 		if (aggregatorWidth > 0) {
 			addContourSlice(contour, {
 				bottomAtLeft: claimHalfHeight,
@@ -228,6 +279,7 @@ export function buildDebateFrame(args: {
 				topAtLeft: -claimHalfHeight,
 				topAtRight: -childHalfHeight,
 			});
+			tagContourSlices(contour, contour.length - 1, { claimOccurrenceId, part: "aggregator" });
 		}
 
 		const childColumnOffset = resolveChildColumnOffset(claimOccurrenceId);
@@ -238,6 +290,7 @@ export function buildDebateFrame(args: {
 				childColumnOffset,
 				placement.center,
 			);
+			const connectorStartIndex = contour.length;
 			addPlacementConnectorContour({
 				claimWidth,
 				placement,
@@ -248,6 +301,10 @@ export function buildDebateFrame(args: {
 				options: args.options,
 				contour,
 				resolvedMath: args.resolvedMath,
+			});
+			tagContourSlices(contour, connectorStartIndex, {
+				claimOccurrenceId: placement.claimOccurrenceId,
+				part: "connector",
 			});
 		}
 
@@ -300,6 +357,27 @@ export function buildDebateFrame(args: {
 		}
 
 		const childLeftEdgeX = claimLeftEdgeX + resolveChildColumnOffset(claimOccurrenceId);
+		const traceItems = columnTraceItems.get(claimOccurrenceId);
+		if (args.packingTrace && traceItems) {
+			args.packingTrace.columns.push({
+				columnLeftX: childLeftEdgeX,
+				items: traceItems.map((item) => ({
+					binding: item.binding && {
+						lower: toTraceSlice(item.binding.lower, childLeftEdgeX, claimCenterY),
+						upper: toTraceSlice(item.binding.upper, childLeftEdgeX, claimCenterY),
+						x: childLeftEdgeX + item.binding.x,
+					},
+					claimOccurrenceId: item.claimOccurrenceId,
+					connectorType: item.connectorType,
+					laneGap: item.laneGap,
+					minimumDistanceFromPrevious: item.minimumDistanceFromPrevious,
+					packedCenterY: claimCenterY + item.packedCenter,
+					preferredCenterY: claimCenterY + item.preferredCenter,
+				})),
+				parentCenterY: claimCenterY,
+				parentClaimOccurrenceId: claimOccurrenceId,
+			});
+		}
 		for (const placement of column) {
 			layoutClaim(placement.claimOccurrenceId, childLeftEdgeX, claimCenterY + placement.center);
 		}
@@ -809,25 +887,103 @@ function addRouteContour(args: {
 		args.target.y - halfWidth,
 		args.target.y + halfWidth,
 	);
-	for (let index = 0; index < points.length - 1; index += 1) {
-		addContourLineBand(args.contour, points[index]!, points[index + 1]!, halfWidth);
-	}
+	// Reserves the rendered centerline: straight runs between fillet tangent points and
+	// the fillet arcs, using the renderer's corner fit.
+	const fittedPoints = fitPathGeometryCorners({
+		offsetEnvelope: { maxOffset: halfWidth, minOffset: -halfWidth },
+		points,
+	}).points;
+	let runStart = points[0]!;
 	for (let index = 1; index < points.length - 1; index += 1) {
-		const previous = points[index - 1]!;
 		const corner = points[index]!;
-		const next = points[index + 1]!;
-		const cornerExtent = Math.min(
-			Math.hypot(corner.x - previous.x, corner.y - previous.y),
-			Math.hypot(next.x - corner.x, next.y - corner.y),
+		const fillet = resolveContourFillet(
+			points[index - 1]!,
+			corner,
+			points[index + 1]!,
+			fittedPoints[index]!.radius ?? 0,
 		);
-		addContourRectangle(
-			args.contour,
-			corner.x - cornerExtent - halfWidth,
-			corner.x + cornerExtent + halfWidth,
-			corner.y - cornerExtent - halfWidth,
-			corner.y + cornerExtent + halfWidth,
+		if (!fillet) {
+			addContourLineBand(args.contour, runStart, corner, halfWidth);
+			addContourRectangle(
+				args.contour,
+				corner.x - halfWidth,
+				corner.x + halfWidth,
+				corner.y - halfWidth,
+				corner.y + halfWidth,
+			);
+			runStart = corner;
+			continue;
+		}
+
+		addContourLineBand(args.contour, runStart, fillet.tangentStart, halfWidth);
+		const sampleCount = Math.max(
+			1,
+			Math.ceil((fillet.radius * Math.abs(fillet.deltaAngle)) / CONTOUR_ARC_SAMPLE_LENGTH_PX),
 		);
+		const sampleAngle = fillet.deltaAngle / sampleCount;
+		// Widens each chord by the arc's sagitta so the chord bands contain the arc band.
+		const sampleHalfWidth = halfWidth + (fillet.radius * (1 - Math.cos(sampleAngle / 2)));
+		let previousPoint = fillet.tangentStart;
+		for (let sampleIndex = 1; sampleIndex <= sampleCount; sampleIndex += 1) {
+			const angle = fillet.startAngle + (sampleAngle * sampleIndex);
+			const currentPoint = {
+				x: fillet.center.x + (Math.cos(angle) * fillet.radius),
+				y: fillet.center.y + (Math.sin(angle) * fillet.radius),
+			};
+			addContourLineBand(args.contour, previousPoint, currentPoint, sampleHalfWidth);
+			previousPoint = currentPoint;
+		}
+		runStart = fillet.tangentEnd;
 	}
+	addContourLineBand(args.contour, runStart, points.at(-1)!, halfWidth);
+}
+
+function resolveContourFillet(
+	previous: Point,
+	corner: Point,
+	next: Point,
+	radius: number,
+): {
+	center: Point
+	deltaAngle: number
+	radius: number
+	startAngle: number
+	tangentEnd: Point
+	tangentStart: Point
+} | undefined {
+	const incoming = normalizePoint({ x: corner.x - previous.x, y: corner.y - previous.y }, CONTOUR_GEOMETRY_EPSILON);
+	const outgoing = normalizePoint({ x: next.x - corner.x, y: next.y - corner.y }, CONTOUR_GEOMETRY_EPSILON);
+	if (!incoming || !outgoing || radius <= CONTOUR_GEOMETRY_EPSILON) {
+		return undefined;
+	}
+
+	const turnCross = crossProduct(incoming, outgoing);
+	const turnAngle = Math.acos(Math.max(-1, Math.min(1, dotProduct(incoming, outgoing))));
+	if (Math.abs(turnCross) <= CONTOUR_GEOMETRY_EPSILON || turnAngle <= CONTOUR_GEOMETRY_EPSILON) {
+		return undefined;
+	}
+
+	const tangentDistance = radius * Math.tan(turnAngle / 2);
+	const tangentStart = {
+		x: corner.x - (incoming.x * tangentDistance),
+		y: corner.y - (incoming.y * tangentDistance),
+	};
+	const inward = turnCross > 0 ? leftNormal(incoming) : rightNormal(incoming);
+	const center = {
+		x: tangentStart.x + (inward.x * radius),
+		y: tangentStart.y + (inward.y * radius),
+	};
+	return {
+		center,
+		deltaAngle: (turnCross > 0 ? 1 : -1) * turnAngle,
+		radius,
+		startAngle: Math.atan2(tangentStart.y - center.y, tangentStart.x - center.x),
+		tangentEnd: {
+			x: corner.x + (outgoing.x * tangentDistance),
+			y: corner.y + (outgoing.y * tangentDistance),
+		},
+		tangentStart,
+	};
 }
 
 function addRouteWaypoint(
@@ -847,30 +1003,77 @@ function addContourLineBand(
 	end: Point,
 	halfWidth: number,
 ): void {
-	const deltaX = end.x - start.x;
-	if (Math.abs(deltaX) <= CONTOUR_GEOMETRY_EPSILON) {
+	const length = Math.hypot(end.x - start.x, end.y - start.y);
+	if (length <= CONTOUR_GEOMETRY_EPSILON) {
 		addContourRectangle(
 			contour,
 			start.x - halfWidth,
 			start.x + halfWidth,
-			Math.min(start.y, end.y) - halfWidth,
-			Math.max(start.y, end.y) + halfWidth,
+			start.y - halfWidth,
+			start.y + halfWidth,
 		);
 		return;
 	}
 
-	const slope = (end.y - start.y) / deltaX;
-	const verticalHalfWidth = halfWidth * Math.sqrt(1 + (slope ** 2));
-	const leftPoint = start.x < end.x ? start : end;
-	const rightPoint = start.x < end.x ? end : start;
-	addContourSlice(contour, {
-		bottomAtLeft: leftPoint.y + verticalHalfWidth,
-		bottomAtRight: rightPoint.y + verticalHalfWidth,
-		left: leftPoint.x,
-		right: rightPoint.x,
-		topAtLeft: leftPoint.y - verticalHalfWidth,
-		topAtRight: rightPoint.y - verticalHalfWidth,
-	});
+	// Slices the exact band rectangle; a single slice sheared by the slope overshoots
+	// steep segments vertically by roughly halfWidth times the slope.
+	const normal = {
+		x: (-(end.y - start.y) / length) * halfWidth,
+		y: ((end.x - start.x) / length) * halfWidth,
+	};
+	addContourConvexPolygon(contour, [
+		{ x: start.x + normal.x, y: start.y + normal.y },
+		{ x: end.x + normal.x, y: end.y + normal.y },
+		{ x: end.x - normal.x, y: end.y - normal.y },
+		{ x: start.x - normal.x, y: start.y - normal.y },
+	]);
+}
+
+function addContourConvexPolygon(contour: ClaimContour, vertices: Point[]): void {
+	const xCoordinates = [...new Set(vertices.map((point) => point.x))].sort((a, b) => a - b);
+	if ((xCoordinates.at(-1)! - xCoordinates[0]!) <= CONTOUR_GEOMETRY_EPSILON) {
+		const ys = vertices.map((point) => point.y);
+		addContourRectangle(contour, xCoordinates[0]!, xCoordinates.at(-1)!, Math.min(...ys), Math.max(...ys));
+		return;
+	}
+
+	for (let index = 0; index < xCoordinates.length - 1; index += 1) {
+		const left = xCoordinates[index]!;
+		const right = xCoordinates[index + 1]!;
+		if (right - left <= CONTOUR_GEOMETRY_EPSILON) {
+			continue;
+		}
+
+		const leftYs = resolvePolygonYsAt(vertices, left);
+		const rightYs = resolvePolygonYsAt(vertices, right);
+		addContourSlice(contour, {
+			bottomAtLeft: Math.max(...leftYs),
+			bottomAtRight: Math.max(...rightYs),
+			left,
+			right,
+			topAtLeft: Math.min(...leftYs),
+			topAtRight: Math.min(...rightYs),
+		});
+	}
+}
+
+function resolvePolygonYsAt(vertices: Point[], x: number): number[] {
+	const ys: number[] = [];
+	for (let index = 0; index < vertices.length; index += 1) {
+		const start = vertices[index]!;
+		const end = vertices[(index + 1) % vertices.length]!;
+		const minX = Math.min(start.x, end.x);
+		const maxX = Math.max(start.x, end.x);
+		if (x < minX - CONTOUR_GEOMETRY_EPSILON || x > maxX + CONTOUR_GEOMETRY_EPSILON) {
+			continue;
+		}
+		if (maxX - minX <= CONTOUR_GEOMETRY_EPSILON) {
+			ys.push(start.y, end.y);
+			continue;
+		}
+		ys.push(start.y + ((end.y - start.y) * ((x - start.x) / (end.x - start.x))));
+	}
+	return ys;
 }
 
 function addContourRectangle(
@@ -916,18 +1119,56 @@ function addTranslatedContour(
 			bottomAtRight: slice.bottomAtRight + yOffset,
 			left: slice.left + xOffset,
 			right: slice.right + xOffset,
+			source: slice.source,
 			topAtLeft: slice.topAtLeft + yOffset,
 			topAtRight: slice.topAtRight + yOffset,
 		});
 	}
 }
 
+function tagContourSlices(
+	contour: ClaimContour,
+	startIndex: number,
+	source: PackingTraceSliceSource,
+): void {
+	for (let index = startIndex; index < contour.length; index += 1) {
+		contour[index]!.source = source;
+	}
+}
+
+function toTraceSlice(
+	slice: OffsetContourSlice,
+	columnLeftX: number,
+	parentCenterY: number,
+): PackingTraceSlice {
+	const yOffset = parentCenterY + slice.yOffset;
+	if (!slice.source) {
+		throw new Error("Packing trace slice is missing its source");
+	}
+	return {
+		bottomAtLeft: slice.bottomAtLeft + yOffset,
+		bottomAtRight: slice.bottomAtRight + yOffset,
+		left: slice.left + columnLeftX,
+		right: slice.right + columnLeftX,
+		source: slice.source,
+		topAtLeft: slice.topAtLeft + yOffset,
+		topAtRight: slice.topAtRight + yOffset,
+	};
+}
+
+/**
+ * Resolves the smallest center-to-center distance that keeps the lower contour at
+ * least `gap` below the upper contour, and the slice pair that sets it.
+ */
 function resolveContourSeparation(
 	upperContour: ClaimContour,
 	lowerContour: ClaimContour,
 	gap: number,
-): number {
-	let minimumDistance = 0;
+): {
+	binding?: { lower: ClaimContourSlice; upper: ClaimContourSlice; x: number }
+	distance: number
+} {
+	let result: ReturnType<typeof resolveContourSeparation> = { distance: 0 };
 	for (const upper of upperContour) {
 		for (const lower of lowerContour) {
 			const left = Math.max(upper.left, lower.left);
@@ -935,14 +1176,15 @@ function resolveContourSeparation(
 			if (left > right) {
 				continue;
 			}
-			minimumDistance = Math.max(
-				minimumDistance,
-				contourBottomAt(upper, left) - contourTopAt(lower, left) + gap,
-				contourBottomAt(upper, right) - contourTopAt(lower, right) + gap,
-			);
+			for (const x of [left, right]) {
+				const distance = contourBottomAt(upper, x) - contourTopAt(lower, x) + gap;
+				if (distance > result.distance) {
+					result = { binding: { lower, upper, x }, distance };
+				}
+			}
 		}
 	}
-	return minimumDistance;
+	return result;
 }
 
 function contourTopAt(slice: ClaimContourSlice, x: number): number {
