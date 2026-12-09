@@ -10,6 +10,7 @@ New assets should be created as direct children of this folder (for example, `vi
 | Asset | Purpose | Main entrypoints | Status |
 | ----- | ------- | ---------------- | ------ |
 | Engine | Debate contracts, scoring, graph geometry, layout, and animation | `engine/src/debate-core/`, `scoring/`, `geometry/`, `layout/`, `animation/` | Active |
+| Debate CLI | Apply and record debate commands and score the graph | `debate-cli/cli.mts` | Active |
 | Components | Shared React/SVG rendering | `components/src/index.ts` | Active |
 | Website | Static site generation and website assets | `website/scripts/publish-website.mts` | Active |
 | Videos | Remotion compositions and episode scripts | `videos/src/Root.tsx` | Active |
