@@ -49,3 +49,4 @@ After running `debate/create` to set up the graph, the Ref will tell you when th
    1. For example: just pointing a claim higher in the tree for a higher score even though it is textually a pro/con against a claim further down in the tree.
 1. Claims bringing up a new source should properly link and cite it.
 1. The Referee agent takes a local copy of all debate files every time it examines the debate state, so direct file changes outside the CLI can be detected.
+1. When the Ref finds a violation, it notifies the violating agent, which must make adequate fixes so it is no longer a violation; they go back and forth until the agent does it correctly.
