@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@types/node':
+        specifier: 24.12.2
+        version: 24.12.2
       dependency-cruiser:
         specifier: ^18.7.0
         version: 18.7.0
@@ -19,7 +22,7 @@ importers:
         version: 6.0.2
       vite-plus:
         specifier: ^0.1.16
-        version: 0.1.16(@types/node@25.6.0)(terser@5.46.1)(tsx@4.21.0)(typescript@6.0.2)(vite@6.4.2(@types/node@25.6.0)(lightningcss@1.32.0)(terser@5.46.1)(tsx@4.21.0))
+        version: 0.1.16(@types/node@24.12.2)(terser@5.46.1)(tsx@4.21.0)(typescript@6.0.2)(vite@6.4.2(@types/node@24.12.2)(lightningcss@1.32.0)(terser@5.46.1)(tsx@4.21.0))
 
   00-command-center:
     dependencies:
@@ -3696,7 +3699,7 @@ snapshots:
 
   '@types/yauzl@2.10.3':
     dependencies:
-      '@types/node': 25.6.0
+      '@types/node': 24.12.2
     optional: true
 
   '@ungap/structured-clone@1.4.0': {}
@@ -4455,7 +4458,7 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 25.6.0
+      '@types/node': 24.12.2
       merge-stream: 2.0.0
       supports-color: 8.1.1
 

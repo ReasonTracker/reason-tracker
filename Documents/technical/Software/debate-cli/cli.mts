@@ -1,4 +1,16 @@
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import {
+	closeSync,
+	existsSync,
+	fstatSync,
+	openSync,
+	readFileSync,
+	readSync,
+	renameSync,
+	unlinkSync,
+	writeFileSync,
+	writeSync,
+} from "node:fs";
 import {
 	applyConfidenceClaimAddCommand,
 	applyRelevanceClaimAddCommand,
@@ -6,35 +18,137 @@ import {
 import { newId } from "../engine/src/animation/newId.ts";
 import type { ClaimId } from "../engine/src/debate-core/Claim.ts";
 import type { AddClaimCommand, CreateDebateCommand } from "../engine/src/debate-core/Commands.ts";
+import type { ConnectorId } from "../engine/src/debate-core/Connector.ts";
 import type { DebateCore } from "../engine/src/debate-core/Debate.ts";
 import { resolveCyclesFromDebateCore } from "../engine/src/scoring/resolveCyclesFromDebateCore.ts";
 
 const graphFileUrl = new URL("./graph.json", import.meta.url);
 const commandLogFileUrl = new URL("./commands.jsonl", import.meta.url);
-const command = JSON.parse(readFileSync(0, "utf8")) as AddClaimCommand | CreateDebateCommand;
+const recentMovesFileUrl = new URL("./recent-moves.jsonl", import.meta.url);
+const pendingFileUrl = new URL("./pending.json", import.meta.url);
 
-let debateCore: DebateCore;
-if (command.type === "debate/create") {
-	const mainClaimId = command.mainClaim.id ?? newId<ClaimId>();
-	debateCore = {
-		...command.debate,
-		mainClaimId,
-		claims: { [mainClaimId]: { ...command.mainClaim, id: mainClaimId } },
-		connectors: {},
-	};
-} else {
-	const stored = JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore };
-	switch (command.type) {
-		case "confidence/claim/add":
-			debateCore = applyConfidenceClaimAddCommand({ debateCore: stored.debateCore, command }).debateCore;
-			break;
-		case "relevance/claim/add":
-			debateCore = applyRelevanceClaimAddCommand({ debateCore: stored.debateCore, command }).debateCore;
-			break;
-		default:
-			throw new Error("Unsupported command type.");
+type PendingMove = {
+	commandLogOffset: number
+	entry: string
+	graph: string
+	recentMoves: string
+};
+
+function writeAtomically(fileUrl: URL, contents: string): void {
+	const temporaryFileUrl = new URL(`./.${randomUUID()}.tmp`, import.meta.url);
+	try {
+		writeFileSync(temporaryFileUrl, contents, { flag: "wx" });
+		renameSync(temporaryFileUrl, fileUrl);
+	} finally {
+		if (existsSync(temporaryFileUrl)) unlinkSync(temporaryFileUrl);
 	}
 }
+
+function commandLogSize(): number {
+	if (!existsSync(commandLogFileUrl)) return 0;
+	const file = openSync(commandLogFileUrl, "r");
+	try {
+		const size = fstatSync(file).size;
+		if (size > 0) {
+			const lastByte = Buffer.alloc(1);
+			if (readSync(file, lastByte, 0, 1, size - 1) !== 1 || lastByte[0] !== 10) {
+				throw new Error("Command log has an incomplete final entry.");
+			}
+		}
+		return size;
+	} finally {
+		closeSync(file);
+	}
+}
+
+function finishPendingWrite(pending: PendingMove): void {
+	const entry = Buffer.from(pending.entry, "utf8");
+	const file = openSync(commandLogFileUrl, "a+");
+	try {
+		const appendedSize = fstatSync(file).size - pending.commandLogOffset;
+		if (appendedSize < 0 || appendedSize > entry.length) {
+			throw new Error("Command log does not match the pending move.");
+		}
+		const appended = Buffer.alloc(appendedSize);
+		if (
+			readSync(file, appended, 0, appendedSize, pending.commandLogOffset) !== appendedSize ||
+			!appended.equals(entry.subarray(0, appendedSize))
+		) {
+			throw new Error("Command log does not match the pending move.");
+		}
+		let written = appendedSize;
+		while (written < entry.length) {
+			const count = writeSync(file, entry, written, entry.length - written);
+			if (count === 0) throw new Error("Could not append the pending move to the command log.");
+			written += count;
+		}
+	} finally {
+		closeSync(file);
+	}
+	writeAtomically(graphFileUrl, pending.graph);
+	writeAtomically(recentMovesFileUrl, pending.recentMoves);
+	unlinkSync(pendingFileUrl);
+}
+
+if (existsSync(pendingFileUrl)) {
+	const pending = JSON.parse(readFileSync(pendingFileUrl, "utf8")) as PendingMove;
+	finishPendingWrite(pending);
+	throw new Error("Recovered a previously interrupted move. No new input was processed.");
+}
+
+const input = JSON.parse(readFileSync(0, "utf8")) as {
+	actorId?: unknown
+	commands?: (AddClaimCommand | CreateDebateCommand)[]
+};
+if (!input || typeof input.actorId !== "string" || !input.actorId.trim()) {
+	throw new Error("actorId must be a non-empty string.");
+}
+if (!Array.isArray(input.commands) || input.commands.length === 0) {
+	throw new Error("commands must be a non-empty array.");
+}
+
+let debateCore: DebateCore | undefined;
+const created: { claimId: ClaimId; connectorId?: ConnectorId }[] = [];
+for (const [index, command] of input.commands.entries()) {
+	try {
+		if (!command || typeof command !== "object" || Array.isArray(command)) {
+			throw new Error("Command must be an object.");
+		}
+		if (command.type === "debate/create") {
+			if (index !== 0) throw new Error("debate/create must be the first command in a move.");
+			const mainClaimId = command.mainClaim.id ?? newId<ClaimId>();
+			debateCore = {
+				...command.debate,
+				mainClaimId,
+				claims: { [mainClaimId]: { ...command.mainClaim, id: mainClaimId } },
+				connectors: {},
+			};
+			created.push({ claimId: mainClaimId });
+		} else {
+			switch (command.type) {
+				case "confidence/claim/add": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					const applied = applyConfidenceClaimAddCommand({ debateCore, command });
+					debateCore = applied.debateCore;
+					created.push({ claimId: applied.claimId, connectorId: applied.confidenceConnectorId });
+					break;
+				}
+				case "relevance/claim/add": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					const applied = applyRelevanceClaimAddCommand({ debateCore, command });
+					debateCore = applied.debateCore;
+					created.push({ claimId: applied.claimId, connectorId: applied.relevanceConnectorId });
+					break;
+				}
+				default:
+					throw new Error("Unsupported command type.");
+			}
+		}
+	} catch (error) {
+		throw new Error(`Command ${index + 1} failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+	}
+}
+if (!debateCore) throw new Error("Move did not produce a debate.");
 
 const result = resolveCyclesFromDebateCore(debateCore);
 const scores = {
@@ -43,5 +157,29 @@ const scores = {
 	connectorScores: result.connectorScores,
 };
 
-appendFileSync(commandLogFileUrl, `${JSON.stringify(command)}\n`);
-writeFileSync(graphFileUrl, `${JSON.stringify({ debateCore, scores }, null, 2)}\n`);
+const entry = { actorId: input.actorId.trim(), recordedAt: new Date().toISOString(), debateId: debateCore.id, commands: input.commands, created };
+const commandLogOffset = commandLogSize();
+const recentMoves = existsSync(recentMovesFileUrl) ? readFileSync(recentMovesFileUrl, "utf8") : "";
+if (!recentMoves && commandLogOffset > 0) throw new Error("Recent moves file is missing or empty.");
+if (recentMoves && !recentMoves.endsWith("\n")) throw new Error("Recent moves file has an incomplete final entry.");
+const recentEntries = recentMoves ? recentMoves.slice(0, -1).split("\n") : [];
+const retainedEntries = recentEntries.filter((line) => {
+	const recentEntry = JSON.parse(line) as { actorId?: unknown };
+	if (!recentEntry || typeof recentEntry.actorId !== "string" || !recentEntry.actorId.trim()) {
+		throw new Error("Recent moves file contains an invalid actorId.");
+	}
+	return recentEntry.actorId !== entry.actorId;
+});
+const serializedEntry = JSON.stringify(entry);
+const pending: PendingMove = {
+	commandLogOffset,
+	entry: `${serializedEntry}\n`,
+	graph: `${JSON.stringify({ debateCore, scores }, null, 2)}\n`,
+	recentMoves: `${[...retainedEntries, serializedEntry].join("\n")}\n`,
+};
+writeAtomically(pendingFileUrl, JSON.stringify(pending));
+try {
+	finishPendingWrite(pending);
+} catch (error) {
+	throw new Error("Move was recorded for recovery; run the CLI again before submitting another move.", { cause: error });
+}
