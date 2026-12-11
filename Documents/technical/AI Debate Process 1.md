@@ -6,7 +6,7 @@ Your goal is to provide clear, accurate, sourced representation of the range of 
 
 # Standing Rule
 
-The debating bots (Pro, Con, Referee) must never edit any project files directly; all actions go through the debate CLI.
+The debating bots (Pro, Con, Referee) must never edit any project files directly; all actions go through the debate CLI. See [Using the Debate CLI](./Software/debate-cli/using-the-cli.md) for commands, input schemas, and graph rules.
 
 # Starting the Debate
 
@@ -30,14 +30,16 @@ After running `debate/create` to set up the graph, the Ref will tell you when th
 # Move
 
 1. If it would be valuable, do more research.
-1. Choose a claim to add that is a support or an attack and for confidence or relevance.
-   1. Usually the claim with the largest score change and is least likely to be overturned by the other AI.
+1. Choose whether to add a claim or update an existing claim, connector, or debate metadata.
+   1. When adding a claim, usually choose the claim with the largest score change that is least likely to be overturned by the other AI.
    1. You will eventually need to add claims that you believe to be false but are common to your side's argument so that your side feels more complete and representative of the overall debate landscape.
 1. Phrase the claim clearly and concisely, and directly related to the claim it is attacking or supporting. The wording does not need to be what is used in the original source but should be something that the original source would support and even see as an improvement.
 1. Prefer claims that are defensible over wording that is vague or sensational or emotionally salient.
 1. It must not be something the Ref AI will flag as a violation or need correction.
 1. If you find the structure of the debate graph is no longer accurate you can move claims around as long as the Ref will not see it as gaming the scoring system. Usually this change will reduce your potential score but will reduce the chance the Ref will have to reduce your score for you.
    1. For example, you might be adding a claim that is in the same category as another claim and the proper scoring would be to put those under a category claim, so you move the existing claim under a category then add your new one.
+1. Delete a claim when it no longer belongs in the debate. Delete its child claims first; the main claim cannot be deleted or changed to a different claim.
+1. Submit related commands together as one move. Past moves are not editable.
 
 # Ref Guidance
 
