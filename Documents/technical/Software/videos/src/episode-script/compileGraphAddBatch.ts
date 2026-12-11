@@ -3,7 +3,7 @@ import type { ClaimId } from "@reasontracker/engine/debate-core/Claim.ts";
 import {
 	applyConfidenceClaimAddCommand,
 	applyRelevanceClaimAddCommand,
-} from "@reasontracker/engine/animation/applyDebateCommand.ts";
+} from "@reasontracker/engine/debate-core/applyDebateCommand.ts";
 import { planDebateAnimationBatch } from "@reasontracker/engine/animation/planDebateAnimation.ts";
 
 import type {

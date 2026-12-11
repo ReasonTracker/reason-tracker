@@ -12,14 +12,22 @@ import {
 	writeSync,
 } from "node:fs";
 import {
+	applyClaimUpdateCommand,
+	applyClaimDeleteCommand,
 	applyConfidenceClaimAddCommand,
+	applyDebateCreateCommand,
+	applyDebateUpdateCommand,
 	applyRelevanceClaimAddCommand,
-} from "../engine/src/animation/applyDebateCommand.ts";
-import { newId } from "../engine/src/animation/newId.ts";
+} from "../engine/src/debate-core/applyDebateCommand.ts";
+import {
+	applyConnectorConnectCommand,
+	applyConnectorDisconnectCommand,
+	applyConnectorUpdateCommand,
+} from "../engine/src/debate-core/applyConnectorCommand.ts";
 import type { ClaimId } from "../engine/src/debate-core/Claim.ts";
-import type { AddClaimCommand, CreateDebateCommand } from "../engine/src/debate-core/Commands.ts";
 import type { ConnectorId } from "../engine/src/debate-core/Connector.ts";
 import type { DebateCore } from "../engine/src/debate-core/Debate.ts";
+import { debateCommandSchema } from "../engine/src/debate-core/Commands.ts";
 import { resolveCyclesFromDebateCore } from "../engine/src/scoring/resolveCyclesFromDebateCore.ts";
 
 const graphFileUrl = new URL("./graph.json", import.meta.url);
@@ -96,34 +104,25 @@ if (existsSync(pendingFileUrl)) {
 	throw new Error("Recovered a previously interrupted move. No new input was processed.");
 }
 
-const input = JSON.parse(readFileSync(0, "utf8")) as {
-	actorId?: unknown
-	commands?: (AddClaimCommand | CreateDebateCommand)[]
-};
-if (!input || typeof input.actorId !== "string" || !input.actorId.trim()) {
+const input: unknown = JSON.parse(readFileSync(0, "utf8"));
+if (!input || typeof input !== "object" || !("actorId" in input) ||
+	typeof input.actorId !== "string" || !input.actorId.trim()) {
 	throw new Error("actorId must be a non-empty string.");
 }
-if (!Array.isArray(input.commands) || input.commands.length === 0) {
+if (!("commands" in input) || !Array.isArray(input.commands) || input.commands.length === 0) {
 	throw new Error("commands must be a non-empty array.");
 }
+const commands = debateCommandSchema.array().parse(input.commands);
 
 let debateCore: DebateCore | undefined;
-const created: { claimId: ClaimId; connectorId?: ConnectorId }[] = [];
-for (const [index, command] of input.commands.entries()) {
+const created: ({ claimId?: ClaimId; connectorId?: ConnectorId } | null)[] = [];
+for (const [index, command] of commands.entries()) {
 	try {
-		if (!command || typeof command !== "object" || Array.isArray(command)) {
-			throw new Error("Command must be an object.");
-		}
 		if (command.type === "debate/create") {
 			if (index !== 0) throw new Error("debate/create must be the first command in a move.");
-			const mainClaimId = command.mainClaim.id ?? newId<ClaimId>();
-			debateCore = {
-				...command.debate,
-				mainClaimId,
-				claims: { [mainClaimId]: { ...command.mainClaim, id: mainClaimId } },
-				connectors: {},
-			};
-			created.push({ claimId: mainClaimId });
+			const applied = applyDebateCreateCommand({ command });
+			debateCore = applied.debateCore;
+			created.push({ claimId: applied.claimId });
 		} else {
 			switch (command.type) {
 				case "confidence/claim/add": {
@@ -138,6 +137,45 @@ for (const [index, command] of input.commands.entries()) {
 					const applied = applyRelevanceClaimAddCommand({ debateCore, command });
 					debateCore = applied.debateCore;
 					created.push({ claimId: applied.claimId, connectorId: applied.relevanceConnectorId });
+					break;
+				}
+				case "confidence/connect":
+				case "relevance/connect": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					const applied = applyConnectorConnectCommand({ debateCore, command });
+					debateCore = applied.debateCore;
+					created.push({ connectorId: applied.connectorId });
+					break;
+				}
+				case "confidence/disconnect":
+				case "relevance/disconnect": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					debateCore = applyConnectorDisconnectCommand({ debateCore, command });
+					created.push(null);
+					break;
+				}
+				case "connector/update": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					debateCore = applyConnectorUpdateCommand({ debateCore, command });
+					created.push(null);
+					break;
+				}
+				case "claim/update": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					debateCore = applyClaimUpdateCommand({ debateCore, command });
+					created.push(null);
+					break;
+				}
+				case "claim/delete": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					debateCore = applyClaimDeleteCommand({ debateCore, command });
+					created.push(null);
+					break;
+				}
+				case "debate/update": {
+					debateCore ??= (JSON.parse(readFileSync(graphFileUrl, "utf8")) as { debateCore: DebateCore }).debateCore;
+					debateCore = applyDebateUpdateCommand({ debateCore, command });
+					created.push(null);
 					break;
 				}
 				default:

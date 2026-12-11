@@ -1,7 +1,7 @@
 import type {
 	AppliedConfidenceClaimAddCommand,
 	AppliedRelevanceClaimAddCommand,
-} from "./applyDebateCommand.ts";
+} from "../debate-core/applyDebateCommand.ts";
 import type { DebateFrame } from "./DebateAnimationPlan.ts";
 import type {
 	PresentationClaimOccurrenceId,

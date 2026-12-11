@@ -1,97 +1,50 @@
-import type { PatchWithRequiredId } from "./typeUtils.ts";
-import type { ClaimCreate, ClaimPatch, ClaimId } from "./Claim.ts";
-import type {
-	ConfidenceConnectorCreate,
-	ConfidenceConnectorId,
-	RelevanceConnectorCreate,
-	RelevanceConnectorId,
-} from "./Connector.ts";
-import type { DebateBase } from "./Debate.ts";
+import { z } from "zod";
+import {
+	addConfidenceClaimCommandSchema,
+	addRelevanceClaimCommandSchema,
+	deleteClaimCommandSchema,
+	updateClaimCommandSchema,
+} from "./claimCommandSchemas.ts";
+import {
+	connectClaimWithConfidenceCommandSchema,
+	connectClaimWithRelevanceCommandSchema,
+	disconnectConfidenceCommandSchema,
+	disconnectRelevanceCommandSchema,
+	updateConnectorCommandSchema,
+} from "./connectorCommandSchemas.ts";
+import {
+	createDebateCommandSchema,
+	debateMetadataPatchSchema,
+	updateDebateCommandSchema,
+} from "./debateCommandSchemas.ts";
 
-type CreateDebateInput = Omit<DebateBase, "mainClaimId">;
-export type DebateMetadataPatch = PatchWithRequiredId<Pick<DebateBase, "id" | "name" | "description">>;
+export const debateCommandSchema = z.discriminatedUnion("type", [
+	createDebateCommandSchema,
+	updateDebateCommandSchema,
+	addConfidenceClaimCommandSchema,
+	addRelevanceClaimCommandSchema,
+	updateClaimCommandSchema,
+	deleteClaimCommandSchema,
+	connectClaimWithConfidenceCommandSchema,
+	connectClaimWithRelevanceCommandSchema,
+	disconnectConfidenceCommandSchema,
+	disconnectRelevanceCommandSchema,
+	updateConnectorCommandSchema,
+]);
 
-type AddClaimCommandBase<TConnector extends ConfidenceConnectorCreate | RelevanceConnectorCreate> = {
-	claim: ClaimCreate
-	connector: Omit<TConnector, "source">
-};
-
-export type ConnectClaimCommand =
-	| ConnectClaimWithConfidenceCommand
-	| ConnectClaimWithRelevanceCommand;
-
-export type DisconnectConnectionCommand =
-	| DisconnectConfidenceCommand
-	| DisconnectRelevanceCommand;
-
-// #region Command union
-export type DebateCommand =
-	| CreateDebateCommand
-	| AddClaimCommand
-	| UpdateClaimCommand
-	| DeleteClaimCommand
-	| ConnectClaimCommand
-	| DisconnectConnectionCommand
-	| UpdateDebateCommand
-// #endregion
-
-
-// #region Claim commands
-export type AddClaimCommand =
-	| AddConfidenceClaimCommand
-	| AddRelevanceClaimCommand;
-
-export interface AddConfidenceClaimCommand extends AddClaimCommandBase<ConfidenceConnectorCreate> {
-	type: "confidence/claim/add"
-}
-
-export interface AddRelevanceClaimCommand extends AddClaimCommandBase<RelevanceConnectorCreate> {
-	type: "relevance/claim/add"
-}
-
-export interface UpdateClaimCommand {
-	type: "claim/update"
-	patch: ClaimPatch
-}
-
-export interface DeleteClaimCommand {
-	type: "claim/delete"
-	claimId: ClaimId
-}
-// #endregion
-
-// #region Connection commands
-export interface ConnectClaimWithConfidenceCommand {
-	type: "confidence/connect"
-	connector: ConfidenceConnectorCreate
-}
-
-export interface ConnectClaimWithRelevanceCommand {
-	type: "relevance/connect"
-	connector: RelevanceConnectorCreate
-}
-
-export interface DisconnectConfidenceCommand {
-	type: "confidence/disconnect"
-	confidenceConnectorId: ConfidenceConnectorId
-}
-
-export interface DisconnectRelevanceCommand {
-	type: "relevance/disconnect"
-	relevanceConnectorId: RelevanceConnectorId
-}
-// #endregion
-
-// #region Debate commands
-export interface CreateDebateCommand {
-	type: "debate/create"
-	debate: CreateDebateInput
-	mainClaim: ClaimCreate
-}
-
-export interface UpdateDebateCommand {
-	type: "debate/update"
-	patch: DebateMetadataPatch
-}
-
-// #endregion
+export type DebateMetadataPatch = z.infer<typeof debateMetadataPatchSchema>;
+export type CreateDebateCommand = z.infer<typeof createDebateCommandSchema>;
+export type UpdateDebateCommand = z.infer<typeof updateDebateCommandSchema>;
+export type AddConfidenceClaimCommand = z.infer<typeof addConfidenceClaimCommandSchema>;
+export type AddRelevanceClaimCommand = z.infer<typeof addRelevanceClaimCommandSchema>;
+export type AddClaimCommand = AddConfidenceClaimCommand | AddRelevanceClaimCommand;
+export type UpdateClaimCommand = z.infer<typeof updateClaimCommandSchema>;
+export type DeleteClaimCommand = z.infer<typeof deleteClaimCommandSchema>;
+export type ConnectClaimWithConfidenceCommand = z.infer<typeof connectClaimWithConfidenceCommandSchema>;
+export type ConnectClaimWithRelevanceCommand = z.infer<typeof connectClaimWithRelevanceCommandSchema>;
+export type ConnectClaimCommand = ConnectClaimWithConfidenceCommand | ConnectClaimWithRelevanceCommand;
+export type DisconnectConfidenceCommand = z.infer<typeof disconnectConfidenceCommandSchema>;
+export type DisconnectRelevanceCommand = z.infer<typeof disconnectRelevanceCommandSchema>;
+export type DisconnectConnectionCommand = DisconnectConfidenceCommand | DisconnectRelevanceCommand;
+export type UpdateConnectorCommand = z.infer<typeof updateConnectorCommandSchema>;
+export type DebateCommand = z.infer<typeof debateCommandSchema>;

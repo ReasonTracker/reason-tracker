@@ -1,89 +1,31 @@
 # Using the Debate CLI
 
-Agent-facing guide for submitting debate moves. Humans never run the CLI by hand.
-
-## Running a move
-
-Pipe one JSON object to standard input. The object has two fields:
-
-- `actorId`: a non-empty string. The actor ID is self-reported. The CLI trims it and rejects a blank value.
-- `commands`: a non-empty array. Each element is one of the three commands below.
-
-Run it from `Documents/technical/Software`:
+From `Documents/technical/Software`, pipe one JSON object per move to the CLI:
 
 ```powershell
-'{"actorId":"alice","commands":[{"type":"debate/create","debate":{"id":"debate-1","name":"Bike lanes","description":""},"mainClaim":{"id":"main","content":"Build bike lanes"}},{"type":"confidence/claim/add","claim":{"content":"Safer cycling"},"connector":{"type":"confidence","targetClaimId":"main","targetRelationship":"proTarget"}}]}' | vp exec node .\debate-cli\cli.mts
+'{"actorId":"alice","commands":[{"type":"debate/create","debate":{"id":"debate-bike-lanes","name":"Bike lanes","description":""},"mainClaim":{"id":"claim-main-bike-lanes","content":"Build bike lanes"}},{"type":"confidence/claim/add","claim":{"content":"Safer cycling"},"connector":{"type":"confidence","targetClaimId":"claim-main-bike-lanes","targetRelationship":"proTarget"}}]}' | vp exec node .\debate-cli\cli.mts
 ```
 
-## Commands
+`actorId` is a self-reported, non-empty string; `commands` is a non-empty array. All command payloads are validated before any command runs; unknown fields are rejected. Commands run in order. `debate/create`, if present, must be first and replaces any existing graph; otherwise the move starts from `graph.json`. Do not run CLI invocations concurrently.
 
-A move supports `debate/create`, `confidence/claim/add`, and `relevance/claim/add`. Any other `type` fails the move.
+## Input
 
-### `debate/create`
+The Zod schemas define the validated commands: [claim](../engine/src/debate-core/claimCommandSchemas.ts), [connector](../engine/src/debate-core/connectorCommandSchemas.ts), and [debate](../engine/src/debate-core/debateCommandSchemas.ts).
 
-Creates the graph, or replaces the existing graph.
+Claim content is markdown; arrays are alternatives chosen by renderers based on space. Defaults apply only while the claim has no child claims. The main claim's id becomes `mainClaimId`. Updates require the existing claim or debate id and leave omitted fields unchanged. Set an optional claim field to `null` to remove it.
 
-- `type`: `"debate/create"`.
-- `debate`: debate metadata. `mainClaimId` is not an input; the CLI sets it from `mainClaim`.
-  - `id`: string (`DebateId`). Required.
-  - `name`: string. Required.
-  - `description`: string. Required.
-- `mainClaim`: the claim fields below. Required.
+Connector sources and targets must exist. `targetClaimId` identifies a claim; `targetConfidenceConnectorId` identifies a confidence connector. Claim-add commands set `source` to the new claim's id. A patch's target field must match the existing connector type; its id and type cannot change. To change type, connect a new connector and disconnect the old one in the same move. Before disconnecting a confidence connector, update or disconnect any relevance connectors targeting it.
 
-### `confidence/claim/add`
+Every claim must remain connected to the main claim. Disconnecting or updating a connector cannot leave claims disconnected. Delete child claims first; `claim/delete` removes the claim and its connectors. The main claim cannot be deleted.
 
-Adds a claim and a confidence connector. The CLI sets the connector's `source` to the new claim's id.
+An omitted claim or connector id is generated; provide an explicit id if a later command in the same move needs it. Duplicate claim ids or connector ids fail.
 
-- `type`: `"confidence/claim/add"`.
-- `claim`: the claim fields below. Required.
-- `connector`:
-  - `type`: `"confidence"`. Required.
-  - `targetClaimId`: string (`ClaimId`). Required. The target claim must already be on the graph.
-  - `targetRelationship`: `"proTarget"` or `"conTarget"`. Required.
-  - `id`: string (`ConfidenceConnectorId`). Optional. Supply it when a later command in this move references the new connector.
+## Results and recovery
 
-### `relevance/claim/add`
+If a command or score calculation fails, the move is not saved. After a successful move, files next to `cli.mts` contain:
 
-Adds a claim and a relevance connector. The CLI sets the connector's `source` to the new claim's id.
+- `graph.json`: the graph and calculated scores.
+- `commands.jsonl`: one entry per move, with `actorId`, `recordedAt`, `debateId`, `commands`, and `created`. The `created` array aligns with `commands`: create records `claimId`, claim-add records `claimId` and `connectorId`, connect records `connectorId`, and update/delete/disconnect record `null`.
+- `recent-moves.jsonl`: the latest entry per actor, in move order.
 
-- `type`: `"relevance/claim/add"`.
-- `claim`: the claim fields below. Required.
-- `connector`:
-  - `type`: `"relevance"`. Required.
-  - `targetConfidenceConnectorId`: string (`ConfidenceConnectorId`). Required. The target must already be a confidence connector on the graph.
-  - `targetRelationship`: `"proTarget"` or `"conTarget"`. Required.
-  - `id`: string (`RelevanceConnectorId`). Optional. Supply it when a later command in this move references the new connector.
-
-### Claim fields
-
-`mainClaim` and `claim` use the same create shape. `content` is one markdown string, or an array of markdown strings in any order that renderers choose between by available space.
-
-- `content`: string or array of strings. Required.
-- `id`: string (`ClaimId`). Optional. Supply it when a later command in this move references the new claim. On `debate/create`, this id becomes the debate's `mainClaimId`.
-- `reversible`: boolean. Optional.
-- `reversedContent`: string or array of strings. Optional.
-- `defaultConfidence`: number. Optional. Starting confidence, used only while this claim has no child claims.
-- `defaultRelevance`: number. Optional. Starting relevance, used only while this claim has no child claims.
-
-## Ordering, failure, and explicit ids
-
-Commands are applied in array order.
-
-`debate/create`, if present, must be the first command. It creates or replaces the graph, and later commands in that move apply to the graph it just created. A `debate/create` in any other position fails the move.
-
-When `debate/create` is absent, the move starts from the existing graph in `graph.json` and applies each command to that graph in order.
-
-If any command fails, the move is not saved. The CLI writes nothing for that move.
-
-The CLI generates an id only when `id` is omitted. A later command in the same move cannot see a generated id. Pass an explicit `id` on any claim or connector that a later command in the same move references. An id that is already on the graph fails that command.
-
-## Output files
-
-The CLI calculates scores after every command in the move succeeds. It writes these files next to `cli.mts`:
-
-- `graph.json`: the final graph and scores (`debateCore` and `scores`).
-- `commands.jsonl`: one JSON object per move, appended. Each object contains `actorId`, `recordedAt` (UTC), `debateId`, `commands`, and `created`. Each `created` entry corresponds to the command at the same array index. `debate/create` records `claimId` for the main claim. Each add command records `claimId` and `connectorId`.
-- `recent-moves.jsonl`: the latest move from each actor, in move order, using the same object shape as `commands.jsonl`. When an actor moves again, the new move replaces that actor's previous entry.
-- `pending.json`: crash recovery for an interrupted update to these files. When recovery runs, the CLI finishes that update and exits without processing new input. Submit the next move in a separate invocation.
-
-Do not run multiple CLI invocations concurrently.
+If an interrupted write leaves `pending.json`, the next invocation completes recovery and exits without processing new input. Submit the new move in a separate invocation.

@@ -383,15 +383,6 @@
                     "fileCount": 1
                   },
                   {
-                    "id": "path:engine/src/animation/applyDebateCommand.ts",
-                    "kind": "file",
-                    "name": "applyDebateCommand.ts",
-                    "path": "engine/src/animation/applyDebateCommand.ts",
-                    "areaId": "engine",
-                    "href": "/technical/software/engine/src/animation/applydebatecommand-ts/",
-                    "fileCount": 1
-                  },
-                  {
                     "id": "path:engine/src/animation/buildAnimationStep.ts",
                     "kind": "file",
                     "name": "buildAnimationStep.ts",
@@ -419,15 +410,6 @@
                     "fileCount": 1
                   },
                   {
-                    "id": "path:engine/src/animation/newId.ts",
-                    "kind": "file",
-                    "name": "newId.ts",
-                    "path": "engine/src/animation/newId.ts",
-                    "areaId": "engine",
-                    "href": "/technical/software/engine/src/animation/newid-ts/",
-                    "fileCount": 1
-                  },
-                  {
                     "id": "path:engine/src/animation/planDebateAnimation.ts",
                     "kind": "file",
                     "name": "planDebateAnimation.ts",
@@ -446,7 +428,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 10
+                "fileCount": 8
               },
               {
                 "id": "path:engine/src/debate-core",
@@ -457,12 +439,48 @@
                 "href": "/technical/software/engine/src/debate-core/",
                 "children": [
                   {
+                    "id": "path:engine/src/debate-core/applyConnectorCommand.ts",
+                    "kind": "file",
+                    "name": "applyConnectorCommand.ts",
+                    "path": "engine/src/debate-core/applyConnectorCommand.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/applyconnectorcommand-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:engine/src/debate-core/applyDebateCommand.ts",
+                    "kind": "file",
+                    "name": "applyDebateCommand.ts",
+                    "path": "engine/src/debate-core/applyDebateCommand.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/applydebatecommand-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:engine/src/debate-core/assertDebateConnected.ts",
+                    "kind": "file",
+                    "name": "assertDebateConnected.ts",
+                    "path": "engine/src/debate-core/assertDebateConnected.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/assertdebateconnected-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:engine/src/debate-core/Claim.ts",
                     "kind": "file",
                     "name": "Claim.ts",
                     "path": "engine/src/debate-core/Claim.ts",
                     "areaId": "engine",
                     "href": "/technical/software/engine/src/debate-core/claim-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:engine/src/debate-core/claimCommandSchemas.ts",
+                    "kind": "file",
+                    "name": "claimCommandSchemas.ts",
+                    "path": "engine/src/debate-core/claimCommandSchemas.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/claimcommandschemas-ts/",
                     "fileCount": 1
                   },
                   {
@@ -484,12 +502,39 @@
                     "fileCount": 1
                   },
                   {
+                    "id": "path:engine/src/debate-core/connectorCommandSchemas.ts",
+                    "kind": "file",
+                    "name": "connectorCommandSchemas.ts",
+                    "path": "engine/src/debate-core/connectorCommandSchemas.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/connectorcommandschemas-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:engine/src/debate-core/Debate.ts",
                     "kind": "file",
                     "name": "Debate.ts",
                     "path": "engine/src/debate-core/Debate.ts",
                     "areaId": "engine",
                     "href": "/technical/software/engine/src/debate-core/debate-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:engine/src/debate-core/debateCommandSchemas.ts",
+                    "kind": "file",
+                    "name": "debateCommandSchemas.ts",
+                    "path": "engine/src/debate-core/debateCommandSchemas.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/debatecommandschemas-ts/",
+                    "fileCount": 1
+                  },
+                  {
+                    "id": "path:engine/src/debate-core/newId.ts",
+                    "kind": "file",
+                    "name": "newId.ts",
+                    "path": "engine/src/debate-core/newId.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/debate-core/newid-ts/",
                     "fileCount": 1
                   },
                   {
@@ -511,7 +556,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 6
+                "fileCount": 13
               },
               {
                 "id": "path:engine/src/geometry",
@@ -661,6 +706,15 @@
                     "fileCount": 1
                   },
                   {
+                    "id": "path:engine/src/layout/PackingTrace.ts",
+                    "kind": "file",
+                    "name": "PackingTrace.ts",
+                    "path": "engine/src/layout/PackingTrace.ts",
+                    "areaId": "engine",
+                    "href": "/technical/software/engine/src/layout/packingtrace-ts/",
+                    "fileCount": 1
+                  },
+                  {
                     "id": "path:engine/src/layout/resolvePresentationDisplay.ts",
                     "kind": "file",
                     "name": "resolvePresentationDisplay.ts",
@@ -688,7 +742,7 @@
                     "fileCount": 1
                   }
                 ],
-                "fileCount": 7
+                "fileCount": 8
               },
               {
                 "id": "path:engine/src/scene-geometry",
@@ -920,7 +974,7 @@
                 "fileCount": 1
               }
             ],
-            "fileCount": 55
+            "fileCount": 61
           },
           {
             "id": "path:engine/package.json",
@@ -950,7 +1004,7 @@
             "fileCount": 1
           }
         ],
-        "fileCount": 61
+        "fileCount": 67
       },
       {
         "id": "area:scripts",
@@ -1834,7 +1888,7 @@
         "fileCount": 28
       }
     ],
-    "fileCount": 161
+    "fileCount": 167
   },
   "layout": {
     "width": 1365.6666666666667,
@@ -1862,7 +1916,7 @@
       "path": "engine",
       "href": "/technical/software/engine/",
       "description": "Debate contracts, scoring, geometry, layout, and animation.",
-      "fileCount": 61,
+      "fileCount": 67,
       "packageName": "@reasontracker/engine",
       "exports": {
         "./debate-core/*": "./src/debate-core/*",
@@ -1895,7 +1949,7 @@
           "hrefs": [
             "/technical/software/engine/src/animation/"
           ],
-          "fileCount": 9,
+          "fileCount": 7,
           "searchText": "animation documents/technical/software/engine/src/animation",
           "inDiagram": true,
           "x": 426.3333333333333,
@@ -1915,7 +1969,7 @@
           "hrefs": [
             "/technical/software/engine/src/debate-core/"
           ],
-          "fileCount": 5,
+          "fileCount": 12,
           "searchText": "debate core documents/technical/software/engine/src/debate-core",
           "inDiagram": true,
           "x": 446.8333333333333,
@@ -1955,7 +2009,7 @@
           "hrefs": [
             "/technical/software/engine/src/layout/"
           ],
-          "fileCount": 6,
+          "fileCount": 7,
           "searchText": "layout documents/technical/software/engine/src/layout",
           "inDiagram": true,
           "x": 345.93333333333334,
@@ -2538,8 +2592,8 @@
       "to": "engine--debate-core",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 7,
+      "count": 1,
+      "typeCount": 4,
       "assetReferences": []
     },
     {
@@ -2609,7 +2663,7 @@
       "fromArea": "engine",
       "toArea": "engine",
       "count": 0,
-      "typeCount": 3,
+      "typeCount": 4,
       "assetReferences": []
     },
     {
@@ -2618,7 +2672,7 @@
       "to": "engine--geometry",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 2,
+      "count": 3,
       "typeCount": 1,
       "assetReferences": []
     },
@@ -2738,7 +2792,7 @@
       "to": "engine--animation",
       "fromArea": "videos",
       "toArea": "engine",
-      "count": 6,
+      "count": 5,
       "typeCount": 3,
       "assetReferences": []
     },
@@ -2748,7 +2802,7 @@
       "to": "engine--debate-core",
       "fromArea": "videos",
       "toArea": "engine",
-      "count": 0,
+      "count": 1,
       "typeCount": 11,
       "assetReferences": []
     },
@@ -3337,9 +3391,9 @@
       ]
     },
     {
-      "id": "engine/src/animation/animationImpact.ts--engine/src/animation/applyDebateCommand.ts",
+      "id": "engine/src/animation/animationImpact.ts--engine/src/debate-core/applyDebateCommand.ts",
       "from": "path:engine/src/animation/animationImpact.ts",
-      "to": "path:engine/src/animation/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/applyDebateCommand.ts",
       "fromArea": "engine",
       "toArea": "engine",
       "count": 0,
@@ -3348,7 +3402,7 @@
       "imports": [
         {
           "file": "engine/src/animation/animationImpact.ts",
-          "specifier": "./applyDebateCommand.ts",
+          "specifier": "../debate-core/applyDebateCommand.ts",
           "typeOnly": true
         }
       ]
@@ -3435,91 +3489,6 @@
           "file": "engine/src/animation/animationSnapshotMath.ts",
           "specifier": "../layout/resolvePresentationMath.ts",
           "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "engine/src/animation/applyDebateCommand.ts--engine/src/animation/newId.ts",
-      "from": "path:engine/src/animation/applyDebateCommand.ts",
-      "to": "path:engine/src/animation/newId.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/applyDebateCommand.ts",
-          "specifier": "./newId.ts",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
-      "id": "engine/src/animation/applyDebateCommand.ts--engine/src/debate-core/Claim.ts",
-      "from": "path:engine/src/animation/applyDebateCommand.ts",
-      "to": "path:engine/src/debate-core/Claim.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/applyDebateCommand.ts",
-          "specifier": "../debate-core/Claim.ts",
-          "typeOnly": true
-        }
-      ]
-    },
-    {
-      "id": "engine/src/animation/applyDebateCommand.ts--engine/src/debate-core/Commands.ts",
-      "from": "path:engine/src/animation/applyDebateCommand.ts",
-      "to": "path:engine/src/debate-core/Commands.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/applyDebateCommand.ts",
-          "specifier": "../debate-core/Commands.ts",
-          "typeOnly": true
-        }
-      ]
-    },
-    {
-      "id": "engine/src/animation/applyDebateCommand.ts--engine/src/debate-core/Connector.ts",
-      "from": "path:engine/src/animation/applyDebateCommand.ts",
-      "to": "path:engine/src/debate-core/Connector.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/applyDebateCommand.ts",
-          "specifier": "../debate-core/Connector.ts",
-          "typeOnly": true
-        }
-      ]
-    },
-    {
-      "id": "engine/src/animation/applyDebateCommand.ts--engine/src/debate-core/Debate.ts",
-      "from": "path:engine/src/animation/applyDebateCommand.ts",
-      "to": "path:engine/src/debate-core/Debate.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/applyDebateCommand.ts",
-          "specifier": "../debate-core/Debate.ts",
-          "typeOnly": true
         }
       ]
     },
@@ -3711,23 +3680,6 @@
       ]
     },
     {
-      "id": "engine/src/animation/planDebateAnimation.ts--engine/src/animation/applyDebateCommand.ts",
-      "from": "path:engine/src/animation/planDebateAnimation.ts",
-      "to": "path:engine/src/animation/applyDebateCommand.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/animation/planDebateAnimation.ts",
-          "specifier": "./applyDebateCommand.ts",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
       "id": "engine/src/animation/planDebateAnimation.ts--engine/src/animation/buildAnimationStep.ts",
       "from": "path:engine/src/animation/planDebateAnimation.ts",
       "to": "path:engine/src/animation/buildAnimationStep.ts",
@@ -3792,6 +3744,23 @@
           "file": "engine/src/animation/planDebateAnimation.ts",
           "specifier": "../debate-core/Commands.ts",
           "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/animation/planDebateAnimation.ts--engine/src/debate-core/applyDebateCommand.ts",
+      "from": "path:engine/src/animation/planDebateAnimation.ts",
+      "to": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/animation/planDebateAnimation.ts",
+          "specifier": "../debate-core/applyDebateCommand.ts",
+          "typeOnly": false
         }
       ]
     },
@@ -3886,82 +3855,65 @@
       "to": "path:engine/src/debate-core/typeUtils.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Claim.ts",
           "specifier": "./typeUtils.ts",
-          "typeOnly": true
+          "typeOnly": false
         }
       ]
     },
     {
-      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/Claim.ts",
+      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/claimCommandSchemas.ts",
       "from": "path:engine/src/debate-core/Commands.ts",
-      "to": "path:engine/src/debate-core/Claim.ts",
+      "to": "path:engine/src/debate-core/claimCommandSchemas.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Commands.ts",
-          "specifier": "./Claim.ts",
-          "typeOnly": true
+          "specifier": "./claimCommandSchemas.ts",
+          "typeOnly": false
         }
       ]
     },
     {
-      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/Connector.ts",
+      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/connectorCommandSchemas.ts",
       "from": "path:engine/src/debate-core/Commands.ts",
-      "to": "path:engine/src/debate-core/Connector.ts",
+      "to": "path:engine/src/debate-core/connectorCommandSchemas.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Commands.ts",
-          "specifier": "./Connector.ts",
-          "typeOnly": true
+          "specifier": "./connectorCommandSchemas.ts",
+          "typeOnly": false
         }
       ]
     },
     {
-      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/Debate.ts",
+      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/debateCommandSchemas.ts",
       "from": "path:engine/src/debate-core/Commands.ts",
-      "to": "path:engine/src/debate-core/Debate.ts",
+      "to": "path:engine/src/debate-core/debateCommandSchemas.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Commands.ts",
-          "specifier": "./Debate.ts",
-          "typeOnly": true
-        }
-      ]
-    },
-    {
-      "id": "engine/src/debate-core/Commands.ts--engine/src/debate-core/typeUtils.ts",
-      "from": "path:engine/src/debate-core/Commands.ts",
-      "to": "path:engine/src/debate-core/typeUtils.ts",
-      "fromArea": "engine",
-      "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "engine/src/debate-core/Commands.ts",
-          "specifier": "./typeUtils.ts",
-          "typeOnly": true
+          "specifier": "./debateCommandSchemas.ts",
+          "typeOnly": false
         }
       ]
     },
@@ -3971,14 +3923,14 @@
       "to": "path:engine/src/debate-core/Claim.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Connector.ts",
           "specifier": "./Claim.ts",
-          "typeOnly": true
+          "typeOnly": false
         }
       ]
     },
@@ -3988,14 +3940,14 @@
       "to": "path:engine/src/debate-core/typeUtils.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Connector.ts",
           "specifier": "./typeUtils.ts",
-          "typeOnly": true
+          "typeOnly": false
         }
       ]
     },
@@ -4005,14 +3957,14 @@
       "to": "path:engine/src/debate-core/Claim.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Debate.ts",
           "specifier": "./Claim.ts",
-          "typeOnly": true
+          "typeOnly": false
         }
       ]
     },
@@ -4022,14 +3974,14 @@
       "to": "path:engine/src/debate-core/Connector.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Debate.ts",
           "specifier": "./Connector.ts",
-          "typeOnly": true
+          "typeOnly": false
         }
       ]
     },
@@ -4039,14 +3991,354 @@
       "to": "path:engine/src/debate-core/typeUtils.ts",
       "fromArea": "engine",
       "toArea": "engine",
-      "count": 0,
-      "typeCount": 1,
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": [],
       "imports": [
         {
           "file": "engine/src/debate-core/Debate.ts",
           "specifier": "./typeUtils.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyConnectorCommand.ts--engine/src/debate-core/Commands.ts",
+      "from": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "to": "path:engine/src/debate-core/Commands.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyConnectorCommand.ts",
+          "specifier": "./Commands.ts",
           "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyConnectorCommand.ts--engine/src/debate-core/Connector.ts",
+      "from": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "to": "path:engine/src/debate-core/Connector.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyConnectorCommand.ts",
+          "specifier": "./Connector.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyConnectorCommand.ts--engine/src/debate-core/Debate.ts",
+      "from": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "to": "path:engine/src/debate-core/Debate.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyConnectorCommand.ts",
+          "specifier": "./Debate.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyConnectorCommand.ts--engine/src/debate-core/assertDebateConnected.ts",
+      "from": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "to": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyConnectorCommand.ts",
+          "specifier": "./assertDebateConnected.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyConnectorCommand.ts--engine/src/debate-core/newId.ts",
+      "from": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "to": "path:engine/src/debate-core/newId.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyConnectorCommand.ts",
+          "specifier": "./newId.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./Claim.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/Commands.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/Commands.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./Commands.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/Connector.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/Connector.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./Connector.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/Debate.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/Debate.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./Debate.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/applyConnectorCommand.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/applyConnectorCommand.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./applyConnectorCommand.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/assertDebateConnected.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./assertDebateConnected.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/applyDebateCommand.ts--engine/src/debate-core/newId.ts",
+      "from": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "to": "path:engine/src/debate-core/newId.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/applyDebateCommand.ts",
+          "specifier": "./newId.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/assertDebateConnected.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/assertDebateConnected.ts",
+          "specifier": "./Claim.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/assertDebateConnected.ts--engine/src/debate-core/Connector.ts",
+      "from": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "to": "path:engine/src/debate-core/Connector.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/assertDebateConnected.ts",
+          "specifier": "./Connector.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/assertDebateConnected.ts--engine/src/debate-core/Debate.ts",
+      "from": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "to": "path:engine/src/debate-core/Debate.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/assertDebateConnected.ts",
+          "specifier": "./Debate.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/claimCommandSchemas.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:engine/src/debate-core/claimCommandSchemas.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/claimCommandSchemas.ts",
+          "specifier": "./Claim.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/claimCommandSchemas.ts--engine/src/debate-core/Connector.ts",
+      "from": "path:engine/src/debate-core/claimCommandSchemas.ts",
+      "to": "path:engine/src/debate-core/Connector.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/claimCommandSchemas.ts",
+          "specifier": "./Connector.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/connectorCommandSchemas.ts--engine/src/debate-core/Connector.ts",
+      "from": "path:engine/src/debate-core/connectorCommandSchemas.ts",
+      "to": "path:engine/src/debate-core/Connector.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/connectorCommandSchemas.ts",
+          "specifier": "./Connector.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/debateCommandSchemas.ts--engine/src/debate-core/Claim.ts",
+      "from": "path:engine/src/debate-core/debateCommandSchemas.ts",
+      "to": "path:engine/src/debate-core/Claim.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/debateCommandSchemas.ts",
+          "specifier": "./Claim.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/debate-core/debateCommandSchemas.ts--engine/src/debate-core/Debate.ts",
+      "from": "path:engine/src/debate-core/debateCommandSchemas.ts",
+      "to": "path:engine/src/debate-core/Debate.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/debate-core/debateCommandSchemas.ts",
+          "specifier": "./Debate.ts",
+          "typeOnly": false
         }
       ]
     },
@@ -4170,6 +4462,23 @@
       ]
     },
     {
+      "id": "engine/src/layout/PackingTrace.ts--engine/src/animationContracts.ts",
+      "from": "path:engine/src/layout/PackingTrace.ts",
+      "to": "path:engine/src/animationContracts.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/layout/PackingTrace.ts",
+          "specifier": "../animationContracts.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
       "id": "engine/src/layout/buildDebateFrame.ts--engine/src/animationContracts.ts",
       "from": "path:engine/src/layout/buildDebateFrame.ts",
       "to": "path:engine/src/animationContracts.ts",
@@ -4238,6 +4547,23 @@
       ]
     },
     {
+      "id": "engine/src/layout/buildDebateFrame.ts--engine/src/geometry/path-geometry/buildPathGeometry.ts",
+      "from": "path:engine/src/layout/buildDebateFrame.ts",
+      "to": "path:engine/src/geometry/path-geometry/buildPathGeometry.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/layout/buildDebateFrame.ts",
+          "specifier": "../geometry/path-geometry/buildPathGeometry.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "engine/src/layout/buildDebateFrame.ts--engine/src/geometry/path-geometry/pathGeometryMath.ts",
       "from": "path:engine/src/layout/buildDebateFrame.ts",
       "to": "path:engine/src/geometry/path-geometry/pathGeometryMath.ts",
@@ -4251,6 +4577,23 @@
           "file": "engine/src/layout/buildDebateFrame.ts",
           "specifier": "../geometry/path-geometry/pathGeometryMath.ts",
           "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "engine/src/layout/buildDebateFrame.ts--engine/src/layout/PackingTrace.ts",
+      "from": "path:engine/src/layout/buildDebateFrame.ts",
+      "to": "path:engine/src/layout/PackingTrace.ts",
+      "fromArea": "engine",
+      "toArea": "engine",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "engine/src/layout/buildDebateFrame.ts",
+          "specifier": "./PackingTrace.ts",
+          "typeOnly": true
         }
       ]
     },
@@ -6261,23 +6604,6 @@
       ]
     },
     {
-      "id": "videos/src/episode-script/compileGraphAddBatch.ts--engine/src/animation/applyDebateCommand.ts",
-      "from": "path:videos/src/episode-script/compileGraphAddBatch.ts",
-      "to": "path:engine/src/animation/applyDebateCommand.ts",
-      "fromArea": "videos",
-      "toArea": "engine",
-      "count": 1,
-      "typeCount": 0,
-      "assetReferences": [],
-      "imports": [
-        {
-          "file": "videos/src/episode-script/compileGraphAddBatch.ts",
-          "specifier": "@reasontracker/engine/animation/applyDebateCommand.ts",
-          "typeOnly": false
-        }
-      ]
-    },
-    {
       "id": "videos/src/episode-script/compileGraphAddBatch.ts--engine/src/animation/planDebateAnimation.ts",
       "from": "path:videos/src/episode-script/compileGraphAddBatch.ts",
       "to": "path:engine/src/animation/planDebateAnimation.ts",
@@ -6325,6 +6651,23 @@
           "file": "videos/src/episode-script/compileGraphAddBatch.ts",
           "specifier": "@reasontracker/engine/debate-core/Commands.ts",
           "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "videos/src/episode-script/compileGraphAddBatch.ts--engine/src/debate-core/applyDebateCommand.ts",
+      "from": "path:videos/src/episode-script/compileGraphAddBatch.ts",
+      "to": "path:engine/src/debate-core/applyDebateCommand.ts",
+      "fromArea": "videos",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "videos/src/episode-script/compileGraphAddBatch.ts",
+          "specifier": "@reasontracker/engine/debate-core/applyDebateCommand.ts",
+          "typeOnly": false
         }
       ]
     },
@@ -7512,7 +7855,12 @@
   "report": {
     "unexpectedDependencies": [],
     "boundaryBypasses": [],
-    "unassignedFiles": [],
+    "unassignedFiles": [
+      "debate-cli/README.md",
+      "debate-cli/cli.mts",
+      "debate-cli/tsconfig.json",
+      "debate-cli/using-the-cli.md"
+    ],
     "staleExceptions": [],
     "approvedExceptions": [
       {

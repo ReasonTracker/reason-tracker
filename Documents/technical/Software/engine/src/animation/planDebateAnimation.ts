@@ -2,7 +2,7 @@ import type { AddClaimCommand } from "../debate-core/Commands.ts";
 import {
 	applyConfidenceClaimAddCommand,
 	applyRelevanceClaimAddCommand,
-} from "./applyDebateCommand.ts";
+} from "../debate-core/applyDebateCommand.ts";
 import { buildDebateFrame } from "../layout/buildDebateFrame.ts";
 import type { PresentationConnectorOccurrenceId } from "../animationContracts.ts";
 import {

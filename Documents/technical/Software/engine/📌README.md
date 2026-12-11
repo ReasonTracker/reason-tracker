@@ -6,11 +6,11 @@ The engine package owns debate domain contracts, scoring, layout, geometry, and 
 
 ## Source Areas
 
-- `src/debate-core/`: debate entities and command contracts
+- `src/debate-core/`: debate entities, command contracts, and command application
 - `src/scoring/`: score calculation and cycle resolution
 - `src/geometry/`: low-level renderer-independent point, path, and connector primitives
 - `src/layout/`: presentation graph and frame layout
-- `src/animation/`: command application and animation plans
+- `src/animation/`: animation plans
 - `src/scene-geometry/`: scene geometry resolved from layout frames and animation contracts
 - `src/animationContracts.ts`: shared planner and frame contracts that keep module dependencies one-way
 

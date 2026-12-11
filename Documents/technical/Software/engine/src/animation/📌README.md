@@ -1,11 +1,10 @@
 # Animation
 
-This folder owns command application and animation-plan construction.
+This folder owns animation-plan construction.
 
 ## Main Entrypoints
 
 - `planDebateAnimation.ts`
-- `applyDebateCommand.ts`
 - `DebateAnimationPlan.ts`
 
 The planner accepts a pre-command `DebateCore` and confidence- or relevance-attached claim additions. It returns an opening frame and scalar animation steps: `voila`, `sprout`, `firstFill`, `wave`, and `reorient`.
