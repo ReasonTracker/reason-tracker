@@ -22,7 +22,7 @@ Example: `Software/videos` for `@reasontracker/video`.
 - [Software](./Software/📌README.md)
 - [Technical Agent Addendum](./AGENTS.md)
 - [AI Repo Organization Guidelines](./AI%20Repo%20Organization%20Guidelines.md)
-- [Periodic Review Status](./Periodic%20Review%20Status.md)
+- [Repository Review Skill](../../.agents/skills/repository-review/SKILL.md)
 - [Coding Guidelines](./Coding%20Guidelines.md)
 - [Ideas for Future Technical Goals](./Ideas%20for%20Future%20Technical%20Goals.md)
 <!-- autonav:end -->

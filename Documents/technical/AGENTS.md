@@ -24,10 +24,6 @@ This file is additive to the root `AGENTS.md` and applies within `Documents/tech
 - When the conversation reaches a natural idle point after meaningful progress, proactively offer the most relevant next step or a small set of relevant next steps.
 - Do not wait silently when there is a clear continuation that would help the user keep momentum.
 - Keep idle next-step offers brief and relevant to the current context rather than listing every possible future task.
-- Periodic reviews in `Documents/technical/Periodic Review Status.md` are informational only.
-- Never stop, pause, block, or ask a blocking question for a due periodic review during or after a task.
-- If today's date is later than a review's `Next prompt after` date, mention it briefly as a non-blocking note in the final summary, or skip prompting. Do not interrupt the task or hold up completion.
-- If the user declines or defers a due review in the current conversation, do not keep mentioning it in the same conversation unless context materially changes.
 
 ## Validation And Progress Reporting
 

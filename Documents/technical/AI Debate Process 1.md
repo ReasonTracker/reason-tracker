@@ -38,7 +38,7 @@ The Ref runs `debate/create` once, at the start, to set up the graph, then tells
 1. It must not be something the Ref AI will flag as a violation or need correction.
 1. If you find the structure of the debate graph is no longer accurate you can move claims around as long as the Ref will not see it as gaming the scoring system. Usually this change will reduce your potential score but will reduce the chance the Ref will have to reduce your score for you.
    1. For example, you might be adding a claim that is in the same category as another claim and the proper scoring would be to put those under a category claim, so you move the existing claim under a category then add your new one.
-1. Delete a claim when it no longer belongs in the debate. Delete its child claims first.
+1. Delete a non-main claim when it no longer belongs in the debate. Delete its child claims first.
 1. Submit related commands together as one move. Past moves are not editable.
 
 # Ref Guidance
@@ -49,5 +49,5 @@ The Ref runs `debate/create` once, at the start, to set up the graph, then tells
    1. For example: just pointing a claim higher in the tree for a higher score even though it is textually a pro/con against a claim further down in the tree.
 1. Claims bringing up a new source should properly link and cite it.
 1. The Referee agent takes a local copy of all debate files every time it examines the debate state, so direct file changes outside the CLI can be detected.
-1. When the Ref finds a violation, it notifies the violating agent, which must make adequate fixes so it is no longer a violation; they go back and forth until the agent does it correctly.
-1. As nuances come up during the debate, the Ref may refine the main claim. The Ref is responsible for doing this fairly. Judging fairness cannot be done deterministically, so the Ref AI or the human moderates it.
+1. When the Ref finds a violation, it identifies the rule and affected claim, notifies the violating agent, and requests a correction. The Ref reassesses the correction. If the agent disputes the violation or the Ref cannot confirm that the correction resolves it, the Ref asks the human moderator to decide before the debate continues.
+1. As nuances come up during the debate, the Ref may fairly refine the main claim. After each refinement, review every existing claim and update or delete any that no longer accurately support, oppose, or otherwise fit the revised main claim.

@@ -31,6 +31,8 @@ import { debateCommandSchema } from "../engine/src/debate-core/Commands.ts";
 import { resolveCyclesFromDebateCore } from "../engine/src/scoring/resolveCyclesFromDebateCore.ts";
 import { newId } from "../engine/src/debate-core/newId.ts";
 
+const maximumGeneratedIdCount = 10;
+
 const graphFileUrl = new URL("./graph.json", import.meta.url);
 const commandLogFileUrl = new URL("./commands.jsonl", import.meta.url);
 const recentMovesFileUrl = new URL("./recent-moves.jsonl", import.meta.url);
@@ -107,11 +109,21 @@ if (existsSync(pendingFileUrl)) {
 
 const args = process.argv.slice(2);
 if (args[0] === "--ids") {
-	const count = Number(args[1]);
-	if (args.length !== 2 || !Number.isInteger(count) || count < 1) {
-		throw new Error("--ids requires a positive integer count.");
+	const countText = args[1] ?? "";
+	if (args.length !== 2 || !/^[1-9]\d*$/.test(countText)) {
+		throw new Error(`--ids requires a decimal integer count from 1 to ${maximumGeneratedIdCount}.`);
 	}
-	console.log(JSON.stringify(Array.from({ length: count }, () => newId())));
+	const count = Number(countText);
+	if (!Number.isSafeInteger(count) || count > maximumGeneratedIdCount) {
+		throw new Error(`--ids requires a decimal integer count from 1 to ${maximumGeneratedIdCount}.`);
+	}
+	const output = Buffer.from(`${JSON.stringify(Array.from({ length: count }, () => newId()))}\n`);
+	let written = 0;
+	while (written < output.length) {
+		const countWritten = writeSync(1, output, written, output.length - written);
+		if (countWritten === 0) throw new Error("Could not write generated ids to stdout.");
+		written += countWritten;
+	}
 	process.exit(0);
 }
 

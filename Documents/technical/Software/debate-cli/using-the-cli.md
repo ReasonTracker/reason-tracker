@@ -18,7 +18,7 @@ Connector sources and targets must exist. `targetClaimId` identifies a claim; `t
 
 Every claim must remain connected to the main claim. Disconnecting or updating a connector cannot leave claims disconnected. Delete child claims first; `claim/delete` removes the claim and its connectors. The main claim cannot be deleted.
 
-The CLI generates an id for any claim or connector whose id is omitted, and records generated ids in `created`. When a move has several commands and a later command refers to a claim or connector added earlier in the same move, request ids from the CLI's id generator before the move and put them in those commands as explicit ids. Run `vp exec node .\debate-cli\cli.mts --ids 3` (from `Documents/technical/Software`) to print a JSON array of 3 ids, for example `["uNeCIgvl82fv","uNeCIgvl82fw","uNeCIgvl82fx"]`; the count is any positive integer. An id request writes no debate data. Duplicate claim ids or connector ids fail.
+The CLI generates an id for any claim or connector whose id is omitted, and records generated ids in `created`. When a move has several commands and a later command refers to a claim or connector added earlier in the same move, request ids from the CLI's id generator before the move and put them in those commands as explicit ids. Run `vp exec node .\debate-cli\cli.mts --ids 3` (from `Documents/technical/Software`) to print a JSON array of 3 ids, for example `["uNeCIgvl82fv","uNeCIgvl82fw","uNeCIgvl82fx"]`; the count must be a decimal integer from 1 to 10. An id request writes no debate data. Duplicate claim ids or connector ids fail.
 
 ## Results and recovery
 
