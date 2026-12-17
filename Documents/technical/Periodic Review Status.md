@@ -1,8 +1,10 @@
 # Periodic Review Status
 
-This file tracks when the next periodic repository reviews should be offered.
+This file tracks when the next periodic repository reviews are due.
 
-Reviews should be offered at a natural idle point, not during active implementation.
+Periodic reviews are informational only.
+Never stop, pause, block, or ask a blocking question for a due periodic review during or after a task.
+If today's date is later than a review's `Next prompt after` date, mention it briefly as a non-blocking note in the final summary, or skip prompting. Do not interrupt the task or hold up completion.
 The AI may choose the review approach, but should keep findings concise, actionable, and non-duplicative.
 
 ## AI Architecture Review
