@@ -3,10 +3,10 @@
 From `Documents/technical/Software`, pipe one JSON object per move to the CLI:
 
 ```powershell
-'{"actorId":"alice","commands":[{"type":"debate/create","debate":{"id":"debate-bike-lanes","name":"Bike lanes","description":""},"mainClaim":{"id":"claim-main-bike-lanes","content":"Build bike lanes"}},{"type":"confidence/claim/add","claim":{"content":"Safer cycling"},"connector":{"type":"confidence","targetClaimId":"claim-main-bike-lanes","targetRelationship":"proTarget"}}]}' | vp exec node .\debate-cli\cli.mts
+'{"actorId":"alice","commands":[{"type":"debate/create","debate":{"id":"debate-bike-lanes","name":"Bike lanes","description":""},"mainClaim":{"id":"claim-main-bike-lanes","content":"Build bike lanes","reversible":true}},{"type":"confidence/claim/add","claim":{"content":"Safer cycling"},"connector":{"type":"confidence","targetClaimId":"claim-main-bike-lanes","targetRelationship":"proTarget"}}]}' | vp exec node .\debate-cli\cli.mts
 ```
 
-`actorId` is a self-reported, non-empty string; `commands` is a non-empty array. All command payloads are validated before any command runs; unknown fields are rejected. Commands run in order. `debate/create`, if present, must be first and replaces any existing graph; otherwise the move starts from `graph.json`. Do not run CLI invocations concurrently.
+`actorId` is a self-reported, non-empty string; `commands` is a non-empty array. All command payloads are validated before any command runs; unknown fields are rejected. Commands run in order. Run `debate/create` once, at the start of the debate. `debate/create`, if present, must be first and replaces any existing graph; otherwise the move starts from `graph.json`. Do not run CLI invocations concurrently.
 
 ## Input
 
@@ -18,13 +18,13 @@ Connector sources and targets must exist. `targetClaimId` identifies a claim; `t
 
 Every claim must remain connected to the main claim. Disconnecting or updating a connector cannot leave claims disconnected. Delete child claims first; `claim/delete` removes the claim and its connectors. The main claim cannot be deleted.
 
-An omitted claim or connector id is generated; provide an explicit id if a later command in the same move needs it. Duplicate claim ids or connector ids fail.
+The CLI generates an id for any claim or connector whose id is omitted, so leave ids out and use the generated ids recorded in `created`. A later command in the same move can only refer to a new claim or connector by an explicit id, which you supply yourself. Duplicate claim ids or connector ids fail.
 
 ## Results and recovery
 
 If a command or score calculation fails, the move is not saved. After a successful move, files next to `cli.mts` contain:
 
-- `graph.json`: the graph and calculated scores.
+- `graph.json`: the graph and calculated scores. Each claim score has `originalValue`, the signed score, and `value`, which is never negative.
 - `commands.jsonl`: one entry per move, with `actorId`, `recordedAt`, `debateId`, `commands`, and `created`. The `created` array aligns with `commands`: create records `claimId`, claim-add records `claimId` and `connectorId`, connect records `connectorId`, and update/delete/disconnect record `null`.
 - `recent-moves.jsonl`: the latest entry per actor, in move order.
 

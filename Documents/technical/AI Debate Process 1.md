@@ -10,10 +10,10 @@ The debating bots (Pro, Con, Referee) must never edit any project files directly
 
 # Starting the Debate
 
-You will be given a main claim (motion) to debate. It will be a question that has only a yes/no answer (boolean) but will be scored on a scale from -1 (completely false) to 1 (completely true), internal to the agents and matching the engine's actual output.
+You will be given a main claim (motion) to debate. It will be a question that has only a yes/no answer (boolean) but will be scored on a scale from -1 (completely false) to 1 (completely true), internal to the agents and matching the engine's actual output. The signed score of a claim is its `originalValue` in `graph.json`; `value` is never negative. The main claim is usually reversible, so set `reversible` on it.
 The debate will proceed in turns, with each AI presenting claims and supporting evidence to affect the score of the main claim.
 
-After running `debate/create` to set up the graph, the Ref will tell you when the game area is ready and to start your research.
+The Ref runs `debate/create` once, at the start, to set up the graph, then tells you when the game area is ready and to start your research.
 
 # Debate Loop
 
@@ -38,7 +38,7 @@ After running `debate/create` to set up the graph, the Ref will tell you when th
 1. It must not be something the Ref AI will flag as a violation or need correction.
 1. If you find the structure of the debate graph is no longer accurate you can move claims around as long as the Ref will not see it as gaming the scoring system. Usually this change will reduce your potential score but will reduce the chance the Ref will have to reduce your score for you.
    1. For example, you might be adding a claim that is in the same category as another claim and the proper scoring would be to put those under a category claim, so you move the existing claim under a category then add your new one.
-1. Delete a claim when it no longer belongs in the debate. Delete its child claims first; the main claim cannot be deleted or changed to a different claim.
+1. Delete a claim when it no longer belongs in the debate. Delete its child claims first.
 1. Submit related commands together as one move. Past moves are not editable.
 
 # Ref Guidance
@@ -50,3 +50,4 @@ After running `debate/create` to set up the graph, the Ref will tell you when th
 1. Claims bringing up a new source should properly link and cite it.
 1. The Referee agent takes a local copy of all debate files every time it examines the debate state, so direct file changes outside the CLI can be detected.
 1. When the Ref finds a violation, it notifies the violating agent, which must make adequate fixes so it is no longer a violation; they go back and forth until the agent does it correctly.
+1. As nuances come up during the debate, the Ref may refine the main claim. The Ref is responsible for doing this fairly. Judging fairness cannot be done deterministically, so the Ref AI or the human moderates it.
