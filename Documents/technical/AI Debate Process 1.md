@@ -10,7 +10,7 @@ The debating bots (Pro, Con, Referee) must never edit any project files directly
 
 # Starting the Debate
 
-You will be given a main claim (motion) to debate. It will be a question that has only a yes/no answer (boolean) but will be scored on a scale from -1 (completely false) to 1 (completely true), internal to the agents and matching the engine's actual output. The signed score of a claim is its `originalValue` in `graph.json`; `value` is never negative. The main claim is usually reversible, so set `reversible` on it.
+You will be given a main claim (motion) to debate. It will be a question that has only a yes/no answer (boolean) but will be scored on a scale from -1 (completely false) to 1 (completely true), internal to the agents and matching the engine's actual output. Use `directedValue` in `graph.json` as the main number for a claim's score impact and for the main claim's score, because it takes reversibility into account. The standard process is to make the main claim reversible. Set `reversible` only on claims where being reversible makes logical sense.
 The debate will proceed in turns, with each AI presenting claims and supporting evidence to affect the score of the main claim.
 
 The Ref runs `debate/create` once, at the start, to set up the graph, then tells you when the game area is ready and to start your research.

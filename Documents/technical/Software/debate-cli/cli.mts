@@ -29,6 +29,7 @@ import type { ConnectorId } from "../engine/src/debate-core/Connector.ts";
 import type { DebateCore } from "../engine/src/debate-core/Debate.ts";
 import { debateCommandSchema } from "../engine/src/debate-core/Commands.ts";
 import { resolveCyclesFromDebateCore } from "../engine/src/scoring/resolveCyclesFromDebateCore.ts";
+import { newId } from "../engine/src/debate-core/newId.ts";
 
 const graphFileUrl = new URL("./graph.json", import.meta.url);
 const commandLogFileUrl = new URL("./commands.jsonl", import.meta.url);
@@ -102,6 +103,16 @@ if (existsSync(pendingFileUrl)) {
 	const pending = JSON.parse(readFileSync(pendingFileUrl, "utf8")) as PendingMove;
 	finishPendingWrite(pending);
 	throw new Error("Recovered a previously interrupted move. No new input was processed.");
+}
+
+const args = process.argv.slice(2);
+if (args[0] === "--ids") {
+	const count = Number(args[1]);
+	if (args.length !== 2 || !Number.isInteger(count) || count < 1) {
+		throw new Error("--ids requires a positive integer count.");
+	}
+	console.log(JSON.stringify(Array.from({ length: count }, () => newId())));
+	process.exit(0);
 }
 
 const input: unknown = JSON.parse(readFileSync(0, "utf8"));
