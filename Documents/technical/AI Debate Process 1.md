@@ -10,7 +10,7 @@ The debating bots (Pro, Con, Referee) must never edit any project files directly
 
 # Role Context
 
-Run Ref, Con, and Pro each in its own separate, clean context. Give each role the debate instructions, the shared debate files, and that role's own research and turn history. Keep prior debate data and the coordinator's private chat context outside that role's context.
+Run Ref, Con, and Pro each in its own separate context. Point each role to `AI Debate Process 1.md` for the debate instructions, to the debate CLI folder for the current debate, and to that role's own folder.
 
 # Starting the Debate
 
@@ -34,6 +34,7 @@ The Ref runs `debate/create` once, at the start, to set up the graph, then tells
 # Move
 
 Two common claim types (other types may also come up):
+
 - **General argument claim:** a broad principle, effect, or category (bare, no citation) that multiple independent pieces of evidence could support or challenge.
 - **Evidence claim:** a specific study, event, dataset, or cited finding placed directly on the claim or connector it proves or disproves.
 - **Category claim:** a general argument claim that holds the claims from one area of concern, such as health, beauty, religion, or political support.

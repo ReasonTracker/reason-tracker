@@ -20,6 +20,7 @@
     "00-command-center",
     "components/src",
     "engine/src",
+    "graph-viewer/src",
     "scripts",
     "videos/src",
     "website/scripts",
@@ -64,6 +65,13 @@
       "description": "Remotion compositions, episode scripts, and video-owned assets."
     },
     {
+      "id": "graph-viewer",
+      "root": "graph-viewer",
+      "moduleRoot": "graph-viewer/src",
+      "packageName": "@reasontracker/graph-viewer",
+      "description": "Client-side debate graph explorer."
+    },
+    {
       "id": "website",
       "root": "website",
       "packageName": "@reasontracker/website",
@@ -102,6 +110,14 @@
     },
     {
       "from": "videos",
+      "to": "engine"
+    },
+    {
+      "from": "graph-viewer",
+      "to": "components"
+    },
+    {
+      "from": "graph-viewer",
       "to": "engine"
     },
     {

@@ -1,0 +1,35 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #eeeaf6;
+  background: #17131e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1600px; margin: auto; padding: 1.5rem; }
+h1, h2, p { margin: 0 0 0.7rem; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.3rem; }
+.page-header { margin-bottom: 1.5rem; }
+.input-panel, .explorer { background: #24202c; border: 1px solid #494153; border-radius: 0.6rem; padding: 1rem; margin-bottom: 1rem; }
+label { display: block; font-weight: 650; margin: 0.8rem 0 0.3rem; }
+textarea { display: block; width: 100%; min-height: 12rem; resize: vertical; font: 0.85rem ui-monospace, monospace; padding: 0.7rem; background: #141119; color: #f7f3ff; border: 1px solid #746a82; border-radius: 0.3rem; }
+textarea[aria-invalid="true"] { border-color: #ff9a9a; }
+button { font: inherit; color: inherit; background: #51416c; border: 1px solid #84729f; border-radius: 0.3rem; padding: 0.45rem 0.7rem; cursor: pointer; }
+button:hover { background: #695286; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .graph-viewport:focus-visible { outline: 3px solid #f3cb78; outline-offset: 2px; }
+form button { margin-top: 0.7rem; }
+.error { color: #ffb1b1; white-space: pre-wrap; margin: 0.7rem 0 0; }
+.error:empty { display: none; }
+.graph-area { min-width: 0; }
+.graph-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.graph-toolbar span { min-width: 3.5rem; text-align: center; }
+.graph-stage { position: relative; }
+.graph-viewport { display: flex; overflow: auto; height: 65vh; min-height: 24rem; max-height: 60rem; background: #17131e; border: 1px solid #61556e; touch-action: none; }
+.graph-content { flex: none; margin: auto; }
+.scoreboard { position: absolute; pointer-events: none; transform-origin: top left; }
+@media (max-width: 800px) {
+  main { padding: 0.75rem; }
+}

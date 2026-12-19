@@ -12,6 +12,7 @@ New assets should be created as direct children of this folder (for example, `vi
 | Engine | Debate contracts, scoring, graph geometry, layout, and animation | `engine/src/debate-core/`, `scoring/`, `geometry/`, `layout/`, `animation/` | Active |
 | Debate CLI | Apply and record debate commands and score the graph | `debate-cli/cli.mts` | Active |
 | Components | Shared React/SVG rendering | `components/src/index.ts` | Active |
+| Graph Viewer | Load and explore debate graphs locally in a browser | `graph-viewer/` | Active |
 | Website | Static site generation and website assets | `website/scripts/publish-website.mts` | Active |
 | Videos | Remotion compositions and episode scripts | `videos/src/Root.tsx` | Active |
 | 00 Command Center | Local workspace command launcher | `00-command-center/index.html` | Active |
@@ -51,6 +52,7 @@ The setup script is intended to be idempotent: rerun it whenever you want the lo
 - [Scripts](./scripts/📌README.md)
 - [Components](./components/📌README.md)
 - [Engine](./engine/📌README.md)
+- [Graph Viewer](./graph-viewer/📌README.md)
 - [00 Command Center](./00-command-center/📌README.md)
 - [Videos](./videos/📌README.md)
 - [Design](./design/📌README.md)

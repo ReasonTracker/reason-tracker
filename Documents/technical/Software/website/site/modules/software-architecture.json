@@ -6,6 +6,26 @@
     "kind": "directory",
     "children": [
       {
+        "name": ".agents",
+        "path": ".agents",
+        "kind": "directory",
+        "children": [
+          {
+            "name": "skills",
+            "path": ".agents/skills",
+            "kind": "directory",
+            "children": [
+              {
+                "name": "repository-review",
+                "path": ".agents/skills/repository-review",
+                "kind": "directory",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "name": ".vscode",
         "path": ".vscode",
         "kind": "directory",
@@ -1007,6 +1027,118 @@
         "fileCount": 67
       },
       {
+        "id": "area:graph-viewer",
+        "kind": "area",
+        "name": "Graph Viewer",
+        "path": "graph-viewer",
+        "areaId": "graph-viewer",
+        "href": "/technical/software/graph-viewer/",
+        "children": [
+          {
+            "id": "path:graph-viewer/src",
+            "kind": "directory",
+            "name": "src",
+            "path": "graph-viewer/src",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/src/",
+            "children": [
+              {
+                "id": "path:graph-viewer/src/App.tsx",
+                "kind": "file",
+                "name": "App.tsx",
+                "path": "graph-viewer/src/App.tsx",
+                "areaId": "graph-viewer",
+                "href": "/technical/software/graph-viewer/src/app-tsx/",
+                "fileCount": 1
+              },
+              {
+                "id": "path:graph-viewer/src/GraphCanvas.tsx",
+                "kind": "file",
+                "name": "GraphCanvas.tsx",
+                "path": "graph-viewer/src/GraphCanvas.tsx",
+                "areaId": "graph-viewer",
+                "href": "/technical/software/graph-viewer/src/graphcanvas-tsx/",
+                "fileCount": 1
+              },
+              {
+                "id": "path:graph-viewer/src/graphData.ts",
+                "kind": "file",
+                "name": "graphData.ts",
+                "path": "graph-viewer/src/graphData.ts",
+                "areaId": "graph-viewer",
+                "href": "/technical/software/graph-viewer/src/graphdata-ts/",
+                "fileCount": 1
+              },
+              {
+                "id": "path:graph-viewer/src/main.tsx",
+                "kind": "file",
+                "name": "main.tsx",
+                "path": "graph-viewer/src/main.tsx",
+                "areaId": "graph-viewer",
+                "href": "/technical/software/graph-viewer/src/main-tsx/",
+                "fileCount": 1
+              },
+              {
+                "id": "path:graph-viewer/src/style.css",
+                "kind": "file",
+                "name": "style.css",
+                "path": "graph-viewer/src/style.css",
+                "areaId": "graph-viewer",
+                "href": "/technical/software/graph-viewer/src/style-css/",
+                "fileCount": 1
+              }
+            ],
+            "fileCount": 5
+          },
+          {
+            "id": "path:graph-viewer/index.html",
+            "kind": "file",
+            "name": "index.html",
+            "path": "graph-viewer/index.html",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/index-html/",
+            "fileCount": 1
+          },
+          {
+            "id": "path:graph-viewer/package.json",
+            "kind": "file",
+            "name": "package.json",
+            "path": "graph-viewer/package.json",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/package-json/",
+            "fileCount": 1
+          },
+          {
+            "id": "path:graph-viewer/tsconfig.json",
+            "kind": "file",
+            "name": "tsconfig.json",
+            "path": "graph-viewer/tsconfig.json",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/tsconfig-json/",
+            "fileCount": 1
+          },
+          {
+            "id": "path:graph-viewer/vite.config.mts",
+            "kind": "file",
+            "name": "vite.config.mts",
+            "path": "graph-viewer/vite.config.mts",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/vite-config-mts/",
+            "fileCount": 1
+          },
+          {
+            "id": "path:graph-viewer/📌README.md",
+            "kind": "file",
+            "name": "📌README.md",
+            "path": "graph-viewer/📌README.md",
+            "areaId": "graph-viewer",
+            "href": "/technical/software/graph-viewer/",
+            "fileCount": 1
+          }
+        ],
+        "fileCount": 10
+      },
+      {
         "id": "area:scripts",
         "kind": "area",
         "name": "Scripts",
@@ -1888,11 +2020,11 @@
         "fileCount": 28
       }
     ],
-    "fileCount": 167
+    "fileCount": 177
   },
   "layout": {
-    "width": 1365.6666666666667,
-    "height": 1767
+    "width": 1789.3333333333333,
+    "height": 1797
   },
   "areas": [
     {
@@ -1932,10 +2064,10 @@
       },
       "searchText": "engine documents/technical/software/engine debate contracts, scoring, geometry, layout, and animation. animation documents/technical/software/engine/src/animation debate core documents/technical/software/engine/src/debate-core geometry documents/technical/software/engine/src/geometry layout documents/technical/software/engine/src/layout scene geometry documents/technical/software/engine/src/scene-geometry scoring documents/technical/software/engine/src/scoring animationcontracts.ts documents/technical/software/engine/src/animationcontracts.ts",
       "inDiagram": true,
-      "x": 257.3333333333333,
-      "y": 1199,
-      "width": 642.547619047619,
-      "height": 556,
+      "x": 664.6666666666667,
+      "y": 1179,
+      "width": 824.6,
+      "height": 606,
       "modules": [
         {
           "id": "engine--animation",
@@ -1952,8 +2084,8 @@
           "fileCount": 7,
           "searchText": "animation documents/technical/software/engine/src/animation",
           "inDiagram": true,
-          "x": 426.3333333333333,
-          "y": 1327,
+          "x": 1244.2666666666669,
+          "y": 1357,
           "width": 176,
           "height": 58
         },
@@ -1972,8 +2104,8 @@
           "fileCount": 12,
           "searchText": "debate core documents/technical/software/engine/src/debate-core",
           "inDiagram": true,
-          "x": 446.8333333333333,
-          "y": 1681,
+          "x": 700.6444444444445,
+          "y": 1711,
           "width": 176,
           "height": 58
         },
@@ -1992,8 +2124,8 @@
           "fileCount": 7,
           "searchText": "geometry documents/technical/software/engine/src/geometry",
           "inDiagram": true,
-          "x": 707.8809523809523,
-          "y": 1681,
+          "x": 1155.5714285714287,
+          "y": 1711,
           "width": 176,
           "height": 58
         },
@@ -2012,8 +2144,8 @@
           "fileCount": 7,
           "searchText": "layout documents/technical/software/engine/src/layout",
           "inDiagram": true,
-          "x": 345.93333333333334,
-          "y": 1435,
+          "x": 743.6666666666667,
+          "y": 1455,
           "width": 176,
           "height": 58
         },
@@ -2032,8 +2164,8 @@
           "fileCount": 2,
           "searchText": "scene geometry documents/technical/software/engine/src/scene-geometry",
           "inDiagram": true,
-          "x": 623.3333333333333,
-          "y": 1327,
+          "x": 940.6666666666667,
+          "y": 1357,
           "width": 176,
           "height": 58
         },
@@ -2052,8 +2184,8 @@
           "fileCount": 16,
           "searchText": "scoring documents/technical/software/engine/src/scoring",
           "inDiagram": true,
-          "x": 328.3333333333333,
-          "y": 1553,
+          "x": 789.8666666666668,
+          "y": 1573,
           "width": 176,
           "height": 58
         },
@@ -2072,8 +2204,8 @@
           "fileCount": 1,
           "searchText": "animationcontracts.ts documents/technical/software/engine/src/animationcontracts.ts",
           "inDiagram": true,
-          "x": 527.1666666666667,
-          "y": 1553,
+          "x": 1083.6666666666667,
+          "y": 1573,
           "width": 221,
           "height": 58
         }
@@ -2096,10 +2228,10 @@
       },
       "searchText": "components documents/technical/software/components reusable react and svg rendering, including shared brand styles. brand documents/technical/software/components/src/brand debate graph documents/technical/software/components/src/debate-graph score display documents/technical/software/components/src/score-display",
       "inDiagram": true,
-      "x": 67,
-      "y": 816.2727272727273,
+      "x": 1099.2,
+      "y": 756.5,
       "width": 596,
-      "height": 202,
+      "height": 232,
       "modules": [
         {
           "id": "components--brand",
@@ -2116,8 +2248,8 @@
           "fileCount": 3,
           "searchText": "brand documents/technical/software/components/src/brand",
           "inDiagram": true,
-          "x": 471,
-          "y": 944.2727272727273,
+          "x": 1115.2,
+          "y": 914.5,
           "width": 176,
           "height": 58
         },
@@ -2136,8 +2268,8 @@
           "fileCount": 8,
           "searchText": "debate graph documents/technical/software/components/src/debate-graph",
           "inDiagram": true,
-          "x": 277,
-          "y": 944.2727272727273,
+          "x": 1503.2,
+          "y": 914.5,
           "width": 176,
           "height": 58
         },
@@ -2156,8 +2288,8 @@
           "fileCount": 2,
           "searchText": "score display documents/technical/software/components/src/score-display",
           "inDiagram": true,
-          "x": 83,
-          "y": 944.2727272727273,
+          "x": 1309.2,
+          "y": 914.5,
           "width": 176,
           "height": 58
         }
@@ -2177,10 +2309,10 @@
       },
       "searchText": "videos documents/technical/software/videos remotion compositions, episode scripts, and video-owned assets. component visualizers documents/technical/software/videos/src/component-visualizers episode script documents/technical/software/videos/src/episode-script episodes documents/technical/software/videos/src/episode0001 documents/technical/software/videos/src/relevancetrapezoidexamples playback documents/technical/software/videos/src/playback root.tsx documents/technical/software/videos/src/root.tsx episoderegistry.ts documents/technical/software/videos/src/episoderegistry.ts index.ts documents/technical/software/videos/src/index.ts",
       "inDiagram": true,
-      "x": 126.66666666666663,
+      "x": 1226,
       "y": 12,
-      "width": 574.3333333333334,
-      "height": 632,
+      "width": 551.3333333333333,
+      "height": 612,
       "modules": [
         {
           "id": "videos--component-visualizers",
@@ -2197,7 +2329,7 @@
           "fileCount": 2,
           "searchText": "component visualizers documents/technical/software/videos/src/component-visualizers",
           "inDiagram": true,
-          "x": 476,
+          "x": 1585.3333333333333,
           "y": 336,
           "width": 176,
           "height": 58
@@ -2217,7 +2349,7 @@
           "fileCount": 15,
           "searchText": "episode script documents/technical/software/videos/src/episode-script",
           "inDiagram": true,
-          "x": 186.66666666666663,
+          "x": 1447,
           "y": 550,
           "width": 176,
           "height": 58
@@ -2239,7 +2371,7 @@
           "fileCount": 2,
           "searchText": "episodes documents/technical/software/videos/src/episode0001 documents/technical/software/videos/src/relevancetrapezoidexamples",
           "inDiagram": true,
-          "x": 142.66666666666663,
+          "x": 1447,
           "y": 434,
           "width": 176,
           "height": 76
@@ -2259,7 +2391,7 @@
           "fileCount": 6,
           "searchText": "playback documents/technical/software/videos/src/playback",
           "inDiagram": true,
-          "x": 339.66666666666663,
+          "x": 1253,
           "y": 449.42857142857144,
           "width": 176,
           "height": 58
@@ -2279,7 +2411,7 @@
           "fileCount": 1,
           "searchText": "root.tsx documents/technical/software/videos/src/root.tsx",
           "inDiagram": true,
-          "x": 476,
+          "x": 1285.3333333333333,
           "y": 238,
           "width": 176,
           "height": 58
@@ -2299,7 +2431,7 @@
           "fileCount": 1,
           "searchText": "episoderegistry.ts documents/technical/software/videos/src/episoderegistry.ts",
           "inDiagram": true,
-          "x": 264,
+          "x": 1276.3333333333333,
           "y": 336,
           "width": 194,
           "height": 58
@@ -2319,8 +2451,127 @@
           "fileCount": 1,
           "searchText": "index.ts documents/technical/software/videos/src/index.ts",
           "inDiagram": true,
-          "x": 476,
+          "x": 1285.3333333333333,
           "y": 140,
+          "width": 176,
+          "height": 58
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer",
+      "label": "Graph Viewer",
+      "root": "graph-viewer",
+      "path": "graph-viewer",
+      "href": "/technical/software/graph-viewer/",
+      "description": "Client-side debate graph explorer.",
+      "fileCount": 10,
+      "packageName": "@reasontracker/graph-viewer",
+      "exports": {},
+      "searchText": "graph viewer documents/technical/software/graph-viewer client-side debate graph explorer. app.tsx documents/technical/software/graph-viewer/src/app.tsx graphcanvas.tsx documents/technical/software/graph-viewer/src/graphcanvas.tsx graphdata.ts documents/technical/software/graph-viewer/src/graphdata.ts main.tsx documents/technical/software/graph-viewer/src/main.tsx style.css documents/technical/software/graph-viewer/src/style.css",
+      "inDiagram": true,
+      "x": 773,
+      "y": 128,
+      "width": 413,
+      "height": 496,
+      "modules": [
+        {
+          "id": "graph-viewer--file--App.tsx",
+          "areaId": "graph-viewer",
+          "key": "file:App.tsx",
+          "kind": "file",
+          "label": "App.tsx",
+          "paths": [
+            "graph-viewer/src/App.tsx"
+          ],
+          "hrefs": [
+            "/technical/software/graph-viewer/src/app-tsx/"
+          ],
+          "fileCount": 1,
+          "searchText": "app.tsx documents/technical/software/graph-viewer/src/app.tsx",
+          "inDiagram": true,
+          "x": 789,
+          "y": 354,
+          "width": 176,
+          "height": 58
+        },
+        {
+          "id": "graph-viewer--file--GraphCanvas.tsx",
+          "areaId": "graph-viewer",
+          "key": "file:GraphCanvas.tsx",
+          "kind": "file",
+          "label": "GraphCanvas.tsx",
+          "paths": [
+            "graph-viewer/src/GraphCanvas.tsx"
+          ],
+          "hrefs": [
+            "/technical/software/graph-viewer/src/graphcanvas-tsx/"
+          ],
+          "fileCount": 1,
+          "searchText": "graphcanvas.tsx documents/technical/software/graph-viewer/src/graphcanvas.tsx",
+          "inDiagram": true,
+          "x": 887,
+          "y": 452,
+          "width": 176,
+          "height": 58
+        },
+        {
+          "id": "graph-viewer--file--graphData.ts",
+          "areaId": "graph-viewer",
+          "key": "file:graphData.ts",
+          "kind": "file",
+          "label": "graphData.ts",
+          "paths": [
+            "graph-viewer/src/graphData.ts"
+          ],
+          "hrefs": [
+            "/technical/software/graph-viewer/src/graphdata-ts/"
+          ],
+          "fileCount": 1,
+          "searchText": "graphdata.ts documents/technical/software/graph-viewer/src/graphdata.ts",
+          "inDiagram": true,
+          "x": 789,
+          "y": 550,
+          "width": 176,
+          "height": 58
+        },
+        {
+          "id": "graph-viewer--file--main.tsx",
+          "areaId": "graph-viewer",
+          "key": "file:main.tsx",
+          "kind": "file",
+          "label": "main.tsx",
+          "paths": [
+            "graph-viewer/src/main.tsx"
+          ],
+          "hrefs": [
+            "/technical/software/graph-viewer/src/main-tsx/"
+          ],
+          "fileCount": 1,
+          "searchText": "main.tsx documents/technical/software/graph-viewer/src/main.tsx",
+          "inDiagram": true,
+          "x": 833,
+          "y": 256,
+          "width": 176,
+          "height": 58
+        },
+        {
+          "id": "graph-viewer--file--style.css",
+          "areaId": "graph-viewer",
+          "key": "file:style.css",
+          "kind": "file",
+          "label": "style.css",
+          "paths": [
+            "graph-viewer/src/style.css"
+          ],
+          "hrefs": [
+            "/technical/software/graph-viewer/src/style-css/"
+          ],
+          "fileCount": 1,
+          "searchText": "style.css documents/technical/software/graph-viewer/src/style.css",
+          "inDiagram": true,
+          "x": 983,
+          "y": 354,
           "width": 176,
           "height": 58
         }
@@ -2338,8 +2589,8 @@
       "exports": {},
       "searchText": "website documents/technical/software/website static website publishing, page augmentations, and site assets. ",
       "inDiagram": true,
-      "x": 782,
-      "y": 474,
+      "x": 413,
+      "y": 454,
       "width": 320,
       "height": 170,
       "modules": []
@@ -2373,8 +2624,8 @@
       "exports": null,
       "searchText": "scripts documents/technical/software/scripts shared workspace tooling and markdown routing rules. generate-architecture-map.mjs documents/technical/software/scripts/generate-architecture-map.mjs maintain-markdown.mjs documents/technical/software/scripts/maintain-markdown.mjs markdown-index-rules.mts documents/technical/software/scripts/markdown-index-rules.mts published-package-assets.mts documents/technical/software/scripts/published-package-assets.mts",
       "inDiagram": true,
-      "x": 695,
-      "y": 774,
+      "x": 12,
+      "y": 734,
       "width": 658.6666666666667,
       "height": 300,
       "modules": [
@@ -2393,8 +2644,8 @@
           "fileCount": 1,
           "searchText": "generate-architecture-map.mjs documents/technical/software/scripts/generate-architecture-map.mjs",
           "inDiagram": true,
-          "x": 953,
-          "y": 902,
+          "x": 270,
+          "y": 862,
           "width": 293,
           "height": 58
         },
@@ -2413,8 +2664,8 @@
           "fileCount": 1,
           "searchText": "maintain-markdown.mjs documents/technical/software/scripts/maintain-markdown.mjs",
           "inDiagram": true,
-          "x": 711,
-          "y": 902,
+          "x": 28,
+          "y": 862,
           "width": 221,
           "height": 58
         },
@@ -2433,8 +2684,8 @@
           "fileCount": 1,
           "searchText": "markdown-index-rules.mts documents/technical/software/scripts/markdown-index-rules.mts",
           "inDiagram": true,
-          "x": 759.5,
-          "y": 1000,
+          "x": 76.5,
+          "y": 960,
           "width": 248,
           "height": 58
         },
@@ -2453,8 +2704,8 @@
           "fileCount": 1,
           "searchText": "published-package-assets.mts documents/technical/software/scripts/published-package-assets.mts",
           "inDiagram": true,
-          "x": 1053.6666666666667,
-          "y": 1000,
+          "x": 370.6666666666667,
+          "y": 960,
           "width": 284,
           "height": 58
         }
@@ -2492,6 +2743,24 @@
       "declared": true,
       "count": 0,
       "typeCount": 9,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--components",
+      "from": "graph-viewer",
+      "to": "components",
+      "declared": true,
+      "count": 2,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--engine",
+      "from": "graph-viewer",
+      "to": "engine",
+      "declared": true,
+      "count": 7,
+      "typeCount": 0,
       "assetReferences": []
     },
     {
@@ -2724,6 +2993,126 @@
       "toArea": "engine",
       "count": 0,
       "typeCount": 9,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--App.tsx--graph-viewer--file--GraphCanvas.tsx",
+      "from": "graph-viewer--file--App.tsx",
+      "to": "graph-viewer--file--GraphCanvas.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--App.tsx--graph-viewer--file--graphData.ts",
+      "from": "graph-viewer--file--App.tsx",
+      "to": "graph-viewer--file--graphData.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--GraphCanvas.tsx--components--debate-graph",
+      "from": "graph-viewer--file--GraphCanvas.tsx",
+      "to": "components--debate-graph",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--GraphCanvas.tsx--components--score-display",
+      "from": "graph-viewer--file--GraphCanvas.tsx",
+      "to": "components--score-display",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--GraphCanvas.tsx--graph-viewer--file--graphData.ts",
+      "from": "graph-viewer--file--GraphCanvas.tsx",
+      "to": "graph-viewer--file--graphData.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--graphData.ts--engine--animation",
+      "from": "graph-viewer--file--graphData.ts",
+      "to": "engine--animation",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 2,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--graphData.ts--engine--debate-core",
+      "from": "graph-viewer--file--graphData.ts",
+      "to": "engine--debate-core",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 2,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--graphData.ts--engine--layout",
+      "from": "graph-viewer--file--graphData.ts",
+      "to": "engine--layout",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 2,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--graphData.ts--engine--scene-geometry",
+      "from": "graph-viewer--file--graphData.ts",
+      "to": "engine--scene-geometry",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--main.tsx--components--brand",
+      "from": "graph-viewer--file--main.tsx",
+      "to": "components--brand",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--main.tsx--graph-viewer--file--App.tsx",
+      "from": "graph-viewer--file--main.tsx",
+      "to": "graph-viewer--file--App.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": []
+    },
+    {
+      "id": "graph-viewer--file--main.tsx--graph-viewer--file--style.css",
+      "from": "graph-viewer--file--main.tsx",
+      "to": "graph-viewer--file--style.css",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
       "assetReferences": []
     },
     {
@@ -5958,6 +6347,261 @@
       ]
     },
     {
+      "id": "graph-viewer/src/App.tsx--graph-viewer/src/GraphCanvas.tsx",
+      "from": "path:graph-viewer/src/App.tsx",
+      "to": "path:graph-viewer/src/GraphCanvas.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/App.tsx",
+          "specifier": "./GraphCanvas",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/App.tsx--graph-viewer/src/graphData.ts",
+      "from": "path:graph-viewer/src/App.tsx",
+      "to": "path:graph-viewer/src/graphData.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/App.tsx",
+          "specifier": "./graphData",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/GraphCanvas.tsx--components/src/debate-graph/DebateGraph.tsx",
+      "from": "path:graph-viewer/src/GraphCanvas.tsx",
+      "to": "path:components/src/debate-graph/DebateGraph.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/GraphCanvas.tsx",
+          "specifier": "@reasontracker/components",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/GraphCanvas.tsx--components/src/score-display/Scoreboard.tsx",
+      "from": "path:graph-viewer/src/GraphCanvas.tsx",
+      "to": "path:components/src/score-display/Scoreboard.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/GraphCanvas.tsx",
+          "specifier": "@reasontracker/components",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/GraphCanvas.tsx--graph-viewer/src/graphData.ts",
+      "from": "path:graph-viewer/src/GraphCanvas.tsx",
+      "to": "path:graph-viewer/src/graphData.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 0,
+      "typeCount": 1,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/GraphCanvas.tsx",
+          "specifier": "./graphData",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/animation/buildAnimationStep.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/animation/buildAnimationStep.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/animation/buildAnimationStep.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/animation/contracts.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/animation/contracts.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/animation/contracts.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/debate-core/Debate.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/debate-core/Debate.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/debate-core/Debate.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/debate-core/assertDebateConnected.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/debate-core/assertDebateConnected.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/debate-core/assertDebateConnected.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/layout/buildDebateFrame.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/layout/buildDebateFrame.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/layout/buildDebateFrame.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/layout/resolvePresentationMath.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/layout/resolvePresentationMath.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/layout/resolvePresentationMath.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/graphData.ts--engine/src/scene-geometry/resolveDebateSceneGeometry.ts",
+      "from": "path:graph-viewer/src/graphData.ts",
+      "to": "path:engine/src/scene-geometry/resolveDebateSceneGeometry.ts",
+      "fromArea": "graph-viewer",
+      "toArea": "engine",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/graphData.ts",
+          "specifier": "@reasontracker/engine/scene-geometry/resolveDebateSceneGeometry.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/main.tsx--components/src/brand/brand.css",
+      "from": "path:graph-viewer/src/main.tsx",
+      "to": "path:components/src/brand/brand.css",
+      "fromArea": "graph-viewer",
+      "toArea": "components",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/main.tsx",
+          "specifier": "@reasontracker/components/brand.css",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/main.tsx--graph-viewer/src/App.tsx",
+      "from": "path:graph-viewer/src/main.tsx",
+      "to": "path:graph-viewer/src/App.tsx",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/main.tsx",
+          "specifier": "./App",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "id": "graph-viewer/src/main.tsx--graph-viewer/src/style.css",
+      "from": "path:graph-viewer/src/main.tsx",
+      "to": "path:graph-viewer/src/style.css",
+      "fromArea": "graph-viewer",
+      "toArea": "graph-viewer",
+      "count": 1,
+      "typeCount": 0,
+      "assetReferences": [],
+      "imports": [
+        {
+          "file": "graph-viewer/src/main.tsx",
+          "specifier": "./style.css",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
       "id": "scripts/generate-architecture-map.mjs--scripts/markdown-index-rules.mts",
       "from": "path:scripts/generate-architecture-map.mjs",
       "to": "path:scripts/markdown-index-rules.mts",
@@ -7829,6 +8473,14 @@
     },
     {
       "from": "videos",
+      "to": "engine"
+    },
+    {
+      "from": "graph-viewer",
+      "to": "components"
+    },
+    {
+      "from": "graph-viewer",
       "to": "engine"
     },
     {
